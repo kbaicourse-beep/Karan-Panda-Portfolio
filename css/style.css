@@ -1398,3 +1398,9 @@ body.loader-active { overflow: hidden; }
 .sc-num { font-family: var(--font-display); font-weight: 800; font-size: 28px; color: var(--white); line-height: 1; }
 .sc-unit { font-family: var(--font-mono); font-size: 10px; letter-spacing: .5px; color: var(--t-40); margin-top: 4px; }
 .sc-eq { font-size: 20px; color: var(--t-40); }
+/* ---- Media fixes (Dec 2026): show images at their real shape, crop phone screens from the top, clean video frames ---- */
+.cs-image-grid { align-items: start; }
+.cs-image-grid .cs-media img { object-position: top center; }
+.cs-video-frame:has(video) { background: #000; }
+.cs-video-frame:has(video)::before { display: none; }
+.cs-video-frame video { object-fit: contain; }

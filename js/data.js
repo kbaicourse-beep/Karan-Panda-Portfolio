@@ -287,6 +287,7 @@ const PROJECTS = [
         {
           type: "image",
           src: "images/panda-print/PANDA-03-HERO-VISUAL-APP-PORTAL.jpg",
+          aspect: "1672/941",
           alt: "The V1 PANDA app on a phone beside the V2 web portal",
           caption: "Two versions: the app I designed first, and the portal that replaced it.",
         },
@@ -306,11 +307,13 @@ const PROJECTS = [
           images: [
             {
               src: "images/panda-print/PANDA-05-PERSONA-MOOD-BOARD-PHOTO.jpg",
+          aspect: "1200/760",
               alt: "Mood board for the three personas: Ananya, Priya and Suresh",
               caption: "Who I designed for: two students and a vendor",
             },
             {
               src: "images/panda-print/PANDA-04-MARKET-LANDSCAPE-VISUAL-COMPETITOR.jpg",
+          aspect: "1402/1122",
               alt: "Competitor landscape: WhatsApp and walk-ins, campus print software, online print, hyperlocal delivery apps",
               caption: "Existing options, and why none fit a same-day deadline",
             },
@@ -342,11 +345,13 @@ const PROJECTS = [
           images: [
             {
               src: "images/panda-print/PANDA-07-PAPER-PROTOTYPE-EARLY-SKETCHES.jpg",
+          aspect: "1448/1086",
               alt: "Paper sketches of the upload, shop list and confirmation flow",
               caption: "Flow first, on paper",
             },
             {
               src: "images/panda-print/PANDA-08-LOW-FIDELITY-WIREFRAMES-SHOP.jpg",
+          aspect: "1600/1000",
               alt: "Low-fidelity wireframes of shop cards, the order form and the status screen",
               caption: "Low-fidelity wireframes",
             },
@@ -355,7 +360,7 @@ const PROJECTS = [
         {
           type: "imageGrid",
           cols: 3,
-          aspect: "393/852",
+          aspect: "438/949",
           images: [
             { src: "images/panda-print/PANDA-09-V1-APP-HOME-FLASH.jpg", alt: "V1 home screen led by Flash Printing", caption: "Home" },
             { src: "images/panda-print/PANDA-10-V1-APP-NEARBY-SHOP.jpg", alt: "V1 nearby shops list with distance and star ratings", caption: "Nearby shops" },
@@ -366,11 +371,11 @@ const PROJECTS = [
           ],
         },
         {
-          type: "image",
-          src: "images/panda-print/PANDA-26-V1-APP-FULL-WALKTHROUGH.gif",
-          alt: "Screen recording of the full V1 app order flow",
-          caption: "V1: the native app prototype, end to end",
-          maxWidth: 360,
+          type: "videoPlaceholder",
+          src: "images/panda-print/PANDA-26-V1-APP-FULL-WALKTHROUGH.mp4",
+          aspect: "400/808",
+          maxWidth: 400,
+          label: "V1: the native app prototype, end to end",
         },
         {
           type: "cardGrid",
@@ -406,6 +411,7 @@ const PROJECTS = [
         {
           type: "image",
           src: "images/panda-print/PANDA-16-CAPABILITY-FINDER-HIGH-FIDELITY.jpg",
+          aspect: "1920/1380",
           alt: "Portal shop list with a Can do this or Can’t today badge on each shop",
           caption: "The capability finder",
         },
@@ -441,6 +447,7 @@ const PROJECTS = [
         {
           type: "image",
           src: "images/panda-print/PANDA-17-PLAIN-LANGUAGE-ORDER-WIZARD.jpg",
+          aspect: "1920/1379",
           alt: "Order wizard explaining paper and colour options in plain language with a live price",
           caption: "A plain-language order",
         },
@@ -468,6 +475,7 @@ const PROJECTS = [
         {
           type: "image",
           src: "images/panda-print/PANDA-18-VENDOR-QUEUE-EQUIPMENT-TOGGLE.jpg",
+          aspect: "1920/1200",
           alt: "Vendor dashboard with an order queue and equipment on/off toggles",
           caption: "The vendor queue and equipment toggle",
         },
@@ -500,6 +508,7 @@ const PROJECTS = [
         {
           type: "image",
           src: "images/panda-print/PANDA-19-TEST-PRINT-GATE-HIGH.jpg",
+          aspect: "1538/936",
           alt: "Test-print approval step shown before the full batch prints",
           caption: "Approve a proof, then print",
         },
@@ -547,8 +556,8 @@ const PROJECTS = [
         {
           type: "videoPlaceholder",
           src: "images/panda-print/PANDA-27-PORTAL-FULL-WALKTHROUGH-VIDEO.mp4",
-          aspect: "4/3",
-          maxWidth: 900,
+          aspect: "1890/796",
+          maxWidth: 1100,
           label: "See it in action: the portal, start to finish",
         },
 
