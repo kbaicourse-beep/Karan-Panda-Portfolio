@@ -57,6 +57,7 @@ const vaHead = (b) => `
     <h3>${b.heading}</h3>
     ${b.body ? `<p>${b.body}</p>` : ""}
   </header>`;
+const vaMoves = (list) => `<ul class="va-move-list">${list.map((m) => `<li><span class="va-from">${m.from}</span><span class="va-to"><span class="va-how">${m.how}</span> <b>${m.to}</b></span><span class="va-why">${m.why}</span></li>`).join("")}</ul>`;
 const vaSpec = (rows) => `<dl class="va-spec">${rows.map((r) => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
 
 Object.assign(BLOCK_RENDERERS, {
@@ -77,20 +78,75 @@ Object.assign(BLOCK_RENDERERS, {
     return `<div class="cs-block cs-flush va va-facts">${vaHead(b)}<dl>${b.items.map((i) => `<div><dt>${i.k}</dt><dd>${i.t}</dd></div>`).join("")}</dl>${b.note ? `<p class="va-note">${b.note}</p>` : ""}</div>`;
   },
 
-  // Journey: step, the borrower's question, what the app does.
-  vJourney(b) {
+  // What the business was, what it is now. A real table, so each pair is
+  // read together. Used on both Vitto pages.
+  pivot(b) {
     return `
-      <div class="cs-block cs-flush va va-journey">
+      <div class="cs-block cs-flush va va-pivot">
+        <table>
+          <caption>${b.caption}</caption>
+          <thead><tr><td></td>${b.head.slice(1).map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+          <tbody>${b.rows.map((r) => `<tr><th scope="row">${r[0]}</th><td data-k="${b.head[1]}">${r[1]}</td><td data-k="${b.head[2]}">${r[2]}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>`;
+  },
+
+  // Where each part of the old structure went, and the reason.
+  vMoves(b) {
+    return `<div class="cs-block cs-flush va va-moves">${vaHead(b)}${vaMoves(b.moves)}${b.note ? `<p class="va-note">${b.note}</p>` : ""}</div>`;
+  },
+
+  // The same, next to the screen before and the screen after.
+  vStructure(b) {
+    return `
+      <div class="cs-block cs-flush va va-structure">
+        <div class="va-phones" style="--n:2;--w:240px">${vaPhone(b.before)}${vaPhone(b.after)}</div>
+        <div class="va-moves">${vaHead(b)}${vaMoves(b.moves)}</div>
+      </div>`;
+  },
+
+  // The sidebar's modules and the question each one answers.
+  loanPath(b) {
+    return `
+      <div class="cs-block cs-flush va va-path">
         ${vaHead(b)}
-        <ol>${b.steps.map((s, i) => `
-          <li class="${s.key ? "is-key" : ""}">
-            <span class="va-j-n">${i + 1}</span>
-            <h4>${s.title}</h4>
-            <p class="va-j-q">“${s.q}”</p>
-            <p>${s.a}</p>
+        <ol>${b.items.map((i) => `<li class="${i.key ? "is-key" : ""}"><b>${i.name}</b><span>${i.t}</span></li>`).join("")}</ol>
+        ${b.note ? `<p class="va-note">${b.note}</p>` : ""}
+      </div>`;
+  },
+
+  // Journey in four stages: the borrower's question leads, steps follow.
+  vStages(b) {
+    let n = 0;
+    return `
+      <div class="cs-block cs-flush va va-stages">
+        <ol>${b.items.map((s) => `
+          <li>
+            <h3><span class="va-kicker">${s.name}</span>“${s.q}”</h3>
+            <ol start="${n + 1}">${s.steps.map((t) => { n += 1; return `<li><span class="va-n" aria-hidden="true">${n}</span><div><b>${t[0]}</b><span>${t[1]}</span></div></li>`; }).join("")}</ol>
           </li>`).join("")}</ol>
         ${b.note ? `<p class="va-note">${b.note}</p>` : ""}
       </div>`;
+  },
+
+  // Decisions: the choice and its reason lead, the alternative and the
+  // price sit beside them in a quieter column.
+  vDecisions(b) {
+    return `
+      <div class="cs-block cs-flush va va-decisions">${b.items.map((d) => `
+        <article>
+          <div><h3>${d.title}</h3><p>${d.why}</p></div>
+          <dl><div><dt>Instead of</dt><dd>${d.instead}</dd></div><div><dt>What it costs</dt><dd>${d.cost}</dd></div></dl>
+        </article>`).join("")}</div>`;
+  },
+
+  // Secondary detail, closed until someone asks for it.
+  vMore(b) {
+    return `
+      <details class="cs-block cs-flush va va-more">
+        <summary><span><b>${b.label}</b><span>${b.hint}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="va-more-in">${b.blocks.map((x) => BLOCK_RENDERERS[x.type](x)).join("")}</div>
+      </details>`;
   },
 
   // Information architecture: the way in, then five tabs and what they hold.
@@ -108,24 +164,12 @@ Object.assign(BLOCK_RENDERERS, {
       </div>`;
   },
 
-  // Strategy: problem, response and cost for each principle.
-  vPrinciples(b) {
-    return `
-      <div class="cs-block cs-flush va va-principles">${b.items.map((p) => `
-        <article><h3>${p.title}</h3>${vaSpec([["Problem", p.problem], ["Response", p.response], ["Cost", p.cost]])}</article>`).join("")}</div>`;
-  },
-
-  // Foundations → components → ... → complete experience.
-  vLadder(b) {
-    return `<div class="cs-block cs-flush va va-ladder"><ol>${b.items.map((i) => `<li><b>${i.k}</b><span>${i.t}</span></li>`).join("")}</ol></div>`;
-  },
-
   // Colour: three ramps, neutrals, then meaning with measured contrast.
   vColour(b) {
     const ramp = (r) => `
       <div class="va-ramp${r.main ? " is-main" : ""}">
         <div class="va-ramp-k"><b>${r.name}</b><span>${r.use}</span></div>
-        <div class="va-ramp-row">${r.steps.map((s) => `<span style="background:${s[1]};color:${s[2] ? "#fff" : "#1A1A1A"}"${s[3] ? ' class="is-base"' : ""}><i>${s[0]}</i>${s[3] ? `<em>${s[1].toUpperCase()}</em>` : ""}</span>`).join("")}</div>
+        <div class="va-ramp-row">${r.steps.map((s) => `<span style="background:${s[1]};color:${s[2] ? "#fff" : "#000"}"${s[3] ? ' class="is-base"' : ""}><i>${s[0]}</i>${s[3] ? `<em>${s[1].toUpperCase()}</em>` : ""}</span>`).join("")}</div>
       </div>`;
     return `
       <div class="cs-block cs-flush va va-colour">
@@ -272,3 +316,17 @@ Object.assign(BLOCK_RENDERERS, {
       </div>`;
   },
 });
+
+/* Rows of phones scroll sideways on small screens. While one does, it can
+   be reached and scrolled from the keyboard, and it has a name. */
+function markScrollRows() {
+  document.querySelectorAll(".va-phones").forEach((row) => {
+    if (row.scrollWidth > row.clientWidth + 1) {
+      row.tabIndex = 0;
+      row.setAttribute("role", "region");
+      row.setAttribute("aria-label", "Screens, scroll sideways");
+    } else ["tabindex", "role", "aria-label"].forEach((a) => row.removeAttribute(a));
+  });
+}
+window.addEventListener("load", markScrollRows);
+window.addEventListener("resize", markScrollRows);

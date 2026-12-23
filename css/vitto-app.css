@@ -1,6 +1,9 @@
 /* ==========================================================================
    VITTO-APP.CSS — page theme and blocks for the Vitto App case study.
-   Everything is scoped to body.cs-vitto, which only that page has.
+   The theme is scoped to body.cs-vitto, which only that page has. The
+   Dashboard page shares three blocks: .va-pivot, .va-moves and .va-path.
+   Red panels use #D91947, the deeper red, so white text on them passes 4.5:1.
+   App parts keep the app’s own #EC224E.
    .va-*  page layout     .ui-*  app parts drawn from the Figma values
    ========================================================================== */
 body.cs-vitto { background: #101013; }
@@ -11,7 +14,7 @@ body.cs-vitto { background: #101013; }
   --white: #F5F5F5; --t-90: #DEDEE3; --t-60: #A7A7AE; --t-50: #A7A7AE; --t-40: #96969F;
   --border: #29292F; --border-mid: #33333B; --border-strong: #4A4A54;
   --accent: #FF6B81; --accent-glow: rgba(255,107,129,.2);
-  --v-red: #EC224E; --v-teal: #3FC6D1; --v-label: #FFF3C4; --v-gold: #E3B93C;
+  --v-red: #D91947; --v-teal: #3FC6D1; --v-label: #FFF3C4; --v-gold: #E3B93C;
 }
 .cs-vitto main { --max-width: 1344px; }
 
@@ -82,16 +85,6 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
 .cs-vitto .ed-ins-cell { font-size: 15px; }
 
 /* ---- Journey and map ---- */
-.va-journey ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
-.va-journey li { position: relative; padding: 0 14px 0 0; }
-.va-journey li::before { content: ''; position: absolute; left: 32px; right: 0; top: 15px; height: 2px; background: var(--border-strong); }
-.va-journey li:last-child::before { display: none; }
-.va-j-n { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-alt-3); color: var(--white); font-size: 14px; font-weight: 700; }
-.va-journey .is-key .va-j-n { background: var(--v-red); }
-.va-journey h4 { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.2; margin: 18px 0 8px; color: var(--white); min-height: 2.4em; }
-.va-journey li p { font-size: 14px; line-height: 1.5; color: var(--t-60); margin: 0; }
-.va-journey li .va-j-q { color: var(--white); margin-bottom: 8px; min-height: 3em; }
-.va-journey .va-note { margin-top: 28px; }
 .va-map-in { display: flex; align-items: center; gap: 20px; padding: 16px 20px; border: 1px dashed var(--border-strong); border-radius: 14px; }
 .va-map-k { font-size: 14px; font-weight: 700; color: var(--accent); }
 .va-map-in ol { display: flex; flex-wrap: wrap; gap: 8px 0; list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--t-90); }
@@ -112,18 +105,8 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
 .cs-vitto .ed-kicker { font-family: var(--font-sans); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 
 /* ---- Strategy ---- */
-.va-principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; }
-.va-principles h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.2; margin: 0 0 14px; color: var(--white); }
-.va-principles .va-spec > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); }
 
 /* ---- Design system ---- */
-.va-ladder ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.va-ladder li { background: var(--bg-alt); padding: 14px 12px 16px 22px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
-.va-ladder li:first-child { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); padding-left: 16px; border-radius: 10px 0 0 10px; }
-.va-ladder li:last-child { background: var(--v-red); }
-.va-ladder b { display: block; font-size: 14px; color: var(--white); margin-bottom: 2px; }
-.va-ladder span { display: block; font-size: 13px; line-height: 1.4; color: var(--t-60); padding-right: 8px; }
-.va-ladder li:last-child span { color: #fff; font-weight: 600; }
 
 .va-colour-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .va-ramp + .va-ramp { margin-top: 20px; }
@@ -137,6 +120,8 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
 .va-ramp.is-main .va-ramp-row > span { height: 116px; }
 .va-ramp-row i, .va-ramp-row em { font-style: normal; }
 .va-ramp-row em { font-size: 13px; }
+.va-ramp.is-main .is-base { flex-basis: 124px; font-size: 19px; font-weight: 700; }
+.va-ramp.is-main .is-base em { font-size: 19px; }
 .va-sem h4, .va-tile h4, .va-lib h4 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0 0 12px; color: var(--white); }
 .va-sem ul { list-style: none; margin: 0; padding: 0; }
 .va-sem li { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 7px 0; border-top: 1px solid var(--border); font-size: 14px; color: var(--t-60); }
@@ -336,8 +321,6 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
   .va-work.is-side:has([style*="--n:3"]) .va-spec, .va-work.is-side:has([style*="--n:4"]) .va-spec { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; }
   .cs-vitto .ed-scrubber { grid-template-columns: 1fr; gap: 32px; }
   .cs-vitto .ed-scrubber .sw-panels { max-width: 560px; margin: 0; }
-  .va-journey ol { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 32px; }
-  .va-ladder ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .va-colour-grid { grid-template-columns: 1fr; gap: 36px; }
   .va-var-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .va-tile-row[style*="--n:4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -352,7 +335,6 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
   .va { padding-bottom: 56px !important; }
   .va-shift, .va-form { grid-template-columns: 1fr; }
   .va-shift .va-phones, .va-form .va-phones { grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: start; }
-  .va-principles { grid-template-columns: 1fr; }
   .va-type-grid { grid-template-columns: 1fr; }
   .va-map-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
   .va-map-tabs::before, .va-map-tab::before { display: none; }
@@ -382,16 +364,8 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
   .va-lenders { grid-template-columns: 1fr; }
   .va-lenders > .va-phone { width: 230px; margin: 0 auto; }
   .va-lend-cards { grid-template-columns: 1fr; }
-  .va-journey ol { grid-template-columns: 1fr; row-gap: 0; }
-  .va-journey li { padding: 0 0 22px 48px; }
-  .va-journey li::before { left: 15px; right: auto; top: 32px; bottom: 0; width: 2px; height: auto; }
-  .va-j-n { position: absolute; left: 0; top: 0; }
-  .va-journey h4 { margin: 4px 0; min-height: 0; }
-  .va-journey li .va-j-q { min-height: 0; margin-bottom: 2px; }
   .va-map-in { display: block; }
   .va-map-tabs { grid-template-columns: 1fr; }
-  .va-ladder ol { grid-template-columns: 1fr; }
-  .va-ladder li, .va-ladder li:first-child { clip-path: none; border-radius: 10px; padding: 12px 16px; }
   .va-ramp-row { flex-wrap: wrap; }
   .va-ramp-row > span { flex: 1 0 22%; height: 52px !important; }
   .va-ramp-row > .is-base { flex: 1 0 40%; }
@@ -407,7 +381,6 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
   .va-var-row { grid-template-columns: 1fr; }
   .va-tile-row, .va-tile-row[style*="--n:4"] { grid-template-columns: 1fr; }
   .va-tile-m { height: auto; }
-  .va-principles .va-spec > div { grid-template-columns: 1fr; gap: 2px; }
   .is-card .ui-emi { width: 100%; }
   .va-an-stage { padding: 24px 16px; }
   .cs-vitto .sc-panel { grid-template-columns: 1fr; gap: 16px; }
@@ -442,3 +415,105 @@ body.cs-vitto #cs-blocks .reveal:has(.ed-chapter .ed-num:empty) { border-top: 0;
   .va-facts dl, .va-work.is-top > .va-spec, .va-specs .va-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .va-map-tab:last-child:nth-child(odd) { grid-column: span 2; }
 }
+
+/* ==== Story, structure and decisions ===================================== */
+/* Then and now: past is quiet, present is large */
+.va-pivot table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.va-pivot caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.va-pivot thead td, .va-pivot tbody th { width: 22%; }
+.va-pivot thead th:nth-child(2), .va-pivot tbody td:nth-child(2) { width: 28%; }
+.va-pivot thead th { font-size: 14px; font-weight: 700; color: var(--t-60); padding: 0 32px 16px 0; }
+.va-pivot thead th:last-child { color: var(--accent); }
+.va-pivot tbody th, .va-pivot tbody td { vertical-align: top; padding: 26px 32px 26px 0; border-top: 1px solid var(--border-strong); }
+.va-pivot tbody th { font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--t-60); }
+.va-pivot tbody td { font-family: var(--font-display); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.3; color: var(--t-60); }
+.va-pivot tbody td:last-child { font-size: clamp(21px, 2vw, 28px); font-weight: 700; line-height: 1.22; color: var(--white); padding-right: 0; text-wrap: balance; }
+
+/* Where things went */
+.va-move-list { list-style: none; margin: 0; padding: 0; }
+.va-move-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 4px 32px; padding: 18px 0; border-top: 1px solid var(--border-mid); align-items: baseline; }
+.va-from { font-size: 15px; line-height: 1.5; color: var(--t-60); }
+.va-to { font-size: 17px; line-height: 1.4; }
+.va-how { display: block; font-size: 14px; font-weight: 600; color: var(--accent); }
+.va-to b { color: var(--white); font-weight: 700; }
+.va-why { font-size: 15px; line-height: 1.5; color: var(--t-60); }
+.va-structure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 64px; align-items: start; }
+.va-structure .va-phones { grid-template-columns: 240px 240px; }
+.va-structure .va-move-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.va-structure .va-why { grid-column: 2; }
+
+/* The seven modules */
+.va-path ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.va-path li { padding: 18px 16px 20px; border-radius: 12px; background: var(--bg-alt); border: 1px solid var(--border-mid); }
+.va-path b { display: block; font-size: 15px; line-height: 1.3; color: var(--white); min-height: 2.6em; margin-bottom: 8px; }
+.va-path li > span { display: block; font-size: 14px; line-height: 1.45; color: var(--t-60); }
+.va-path .is-key { background: var(--white); border-color: var(--white); }
+.va-path .is-key b, .va-path .is-key > span { color: #17171B; }
+
+/* Journey: four questions, then the steps under each */
+.va-stages > ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+.va-stages > ol > li { border-top: 3px solid var(--v-red); padding-top: 20px; }
+.va-stages > ol > li:first-child { border-top-color: var(--border-strong); }
+.va-stages h3 { font-family: var(--font-display); font-size: clamp(21px, 1.9vw, 27px); font-weight: 700; line-height: 1.2; color: var(--white); margin: 0 0 28px; min-height: 4em; text-wrap: balance; }
+.va-stages h3 .va-kicker { font-family: var(--font-sans); line-height: 1.5; }
+.va-stages li ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.va-stages li li { display: flex; gap: 12px; }
+.va-stages li li div { min-width: 0; }
+.va-stages li b { display: block; font-size: 16px; line-height: 1.4; color: var(--white); }
+.va-stages li div > span { display: block; font-size: 14px; line-height: 1.5; color: var(--t-60); }
+.va-stages .va-note { margin-top: 40px; font-size: 15px; }
+
+/* Decisions */
+.va-decisions article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 72px; padding: 36px 0; border-top: 1px solid var(--border-strong); }
+.va-decisions article:first-child { border-top: 0; padding-top: 0; }
+.va-decisions h3 { font-family: var(--font-display); font-size: clamp(23px, 2.2vw, 32px); font-weight: 700; line-height: 1.15; color: var(--white); margin: 0 0 12px; text-wrap: balance; }
+.va-decisions p { font-size: 17px; line-height: 1.6; color: var(--t-90); margin: 0; max-width: 52ch; }
+.va-decisions dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding-top: 6px; }
+.va-decisions dt { font-size: 14px; font-weight: 600; color: var(--t-60); margin-bottom: 4px; }
+.va-decisions dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--t-60); }
+.va-decisions dl > div:last-child dt { color: var(--accent); }
+.va-decisions dl > div:last-child dd { color: var(--t-90); }
+
+/* Detail that waits to be asked for */
+.va-more { padding-bottom: 72px !important; }
+.va-more summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; list-style: none; cursor: pointer; padding: 22px 26px; border-radius: 14px; background: var(--bg-alt-2); border: 1px solid var(--border-strong); }
+.va-more summary::-webkit-details-marker { display: none; }
+.va-more summary b { display: block; font-size: 17px; line-height: 1.35; color: var(--white); }
+.va-more summary b + span { display: block; font-size: 15px; line-height: 1.5; color: var(--t-60); margin-top: 2px; }
+.va-more summary svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.va-more[open] summary svg { rotate: 180deg; }
+@media (hover: hover) { .va-more summary:hover { background: var(--bg-alt-3); } }
+.va-more-in { padding-top: 48px; }
+.va-more-in > :last-child { padding-bottom: 0 !important; }
+.cs-vitto :is(summary, a, button, [tabindex="0"]):focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+@media (max-width: 1240px) {
+  .va-structure { gap: 40px; }
+  .va-structure .va-phones { grid-template-columns: 200px 200px; gap: 20px; }
+}
+@media (max-width: 1100px) {
+  .va-structure { grid-template-columns: 1fr; }
+  .va-structure .va-phones { grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: start; }
+  .va-stages > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; }
+  .va-stages h3 { min-height: 0; }
+  .va-path ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .va-decisions article { gap: 20px 40px; }
+}
+@media (max-width: 760px) {
+  .va-decisions article { grid-template-columns: 1fr; }
+  .va-move-list li, .va-structure .va-move-list li { grid-template-columns: 1fr; gap: 6px; }
+  .va-structure .va-why { grid-column: auto; }
+  .va-path ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .va-pivot thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .va-pivot table, .va-pivot tbody, .va-pivot tr, .va-pivot tbody th, .va-pivot tbody td { display: block; width: auto !important; }
+  .va-pivot tr { padding: 20px 0; border-top: 1px solid var(--border-strong); }
+  .va-pivot tbody th, .va-pivot tbody td { border: 0; padding: 0 0 12px; }
+  .va-pivot tbody td::before { content: attr(data-k); display: block; font: 600 14px/1.5 var(--font-sans); color: var(--t-60); }
+  .va-pivot tbody td:last-child { padding-bottom: 0; }
+  .va-pivot tbody td:last-child::before { color: var(--accent); }
+}
+@media (max-width: 520px) {
+  .va-stages > ol { grid-template-columns: 1fr; gap: 40px; }
+  .va-decisions dl { grid-template-columns: 1fr; gap: 16px; }
+}
+html:has(body.cs-vitto) { scroll-padding-top: 96px; }
