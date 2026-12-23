@@ -81,10 +81,32 @@ function renderEditorialHero(project, cs) {
   const meta = (cs.meta || [])
     .map((m) => `<div class="edh-meta-item"><span class="m-label">${m.label}</span><span class="m-val">${m.val}</span></div>`)
     .join("");
+  // Opt-in "stage": devices on the project's own colour, visible on the first
+  // screen, with the summary and facts below. Without it, nothing changes.
+  if (h.stage) {
+    return `
+    <div class="edh-stage" style="--stage-a:${h.stage.from};--stage-b:${h.stage.mid};--stage-c:${h.stage.to}">
+      <div class="wrap edh-stage-in">
+        <div class="edh-stage-text">
+          <div class="edh-eyebrow"><span>${cs.indexLabel || ""}</span><span>${cs.tag || ""}</span></div>
+          <h1 class="edh-title${/\S{8,}/.test(project.title) ? " is-long" : ""}">${project.title}</h1>
+          <p class="edh-headline">${h.headline || cs.tagline || ""}</p>
+        </div>
+        <img class="edh-stage-img" src="${h.stage.image}" width="${h.stage.w}" height="${h.stage.h}" alt="${h.alt || ""}" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+    <div class="edh edh-below wrap">
+      <div class="edh-cols">
+        <p class="edh-summary">${h.summary || ""}</p>
+        <div class="edh-meta">${meta}</div>
+      </div>
+      ${h.caption ? `<p class="edh-note">${h.caption}</p>` : ""}
+    </div>`;
+  }
   return `
     <div class="edh wrap">
       <div class="edh-eyebrow"><span style="color:var(--accent)">${cs.indexLabel || ""}</span><span>${cs.tag || ""}</span></div>
-      <h1 class="edh-title">${project.title}</h1>
+      <h1 class="edh-title${/\S{8,}/.test(project.title) ? " is-long" : ""}">${project.title}</h1>
       <p class="edh-headline">${h.headline || cs.tagline || ""}</p>
       <div class="edh-cols">
         <p class="edh-summary">${h.summary || ""}</p>
@@ -98,6 +120,25 @@ function renderEditorialHero(project, cs) {
     </figure>` : ""}`;
 }
 
+/**
+ * Opt-in link card to a sibling case study (caseStudy.sibling): two
+ * products that share one story, such as the two Vitto pages.
+ */
+function renderSibling(s, draft) {
+  return `
+    <section class="wrap ed-sibling">
+      <a class="sib-card" href="case-study.html?id=${s.id}${draft ? "&draft" : ""}" data-transition>
+        <div class="sib-media"><img src="${s.image}" alt="${s.alt || ""}" loading="lazy" decoding="async"></div>
+        <div class="sib-text">
+          <span class="ed-kicker">${s.kicker}</span>
+          <h2>${s.title}</h2>
+          <p>${s.text}</p>
+          <span class="sib-cta">${s.cta} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </section>`;
+}
+
 function renderCaseStudy() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
@@ -108,7 +149,8 @@ function renderCaseStudy() {
   // someone still lands here directly (an old link, a search result),
   // send them back to Work instead of showing a case study that isn't
   // ready yet.
-  if (project.comingSoon) {
+  // Adding &draft to the address lets the author preview it anyway.
+  if (project.comingSoon && !params.has("draft")) {
     window.location.replace("work.html");
     return;
   }
@@ -174,14 +216,18 @@ function renderCaseStudy() {
     blocksMount.innerHTML = `<div class="wrap">${built.html}</div>`;
     buildTocRail(built.navSections);
     initSizingCalculators(blocksMount);
+    initSwitchers(blocksMount);
+    if (cs.sibling) blocksMount.insertAdjacentHTML("beforeend", renderSibling(cs.sibling, params.has("draft")));
   }
 
   // Next project — whichever one comes after this in PROJECTS (wraps around).
   // The card's background is that next project's own hero image, pulled
   // live from its caseStudy.heroImage — change that image and this teaser
   // updates automatically, no separate image to keep in sync.
+  // A sibling already has its own card above, so it is skipped here.
   const idx = PROJECTS.findIndex((p) => p.id === project.id);
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  let next = PROJECTS[(idx + 1) % PROJECTS.length];
+  if (cs.sibling && next.id === cs.sibling.id) next = PROJECTS[(idx + 2) % PROJECTS.length];
   const nextMount = document.getElementById("next-project");
   if (nextMount && next) {
     const nextHero = next.caseStudy.heroImage || next.thumbnail;

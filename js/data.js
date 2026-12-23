@@ -48,7 +48,7 @@ const HOME = {
   // Only UI/UX case studies are featured on the homepage. Branding and
   // illustration work still lives on the Work page — just not spotlighted
   // here. Add ids back to this list any time to bring a project back.
-  featuredProjectIds: ["panda-print", "student-budget", "rath-yatra", "grocery-wallet"],
+  featuredProjectIds: ["panda-print", "vitto-app", "vitto-dashboard", "rath-yatra", "grocery-wallet"],
 
   ctaHeading: "Interested in **seeing more?**",
   ctaButton: "Explore All Works",
@@ -149,104 +149,6 @@ const ABOUT = {
 /* cut/paste blocks up or down.                                          */
 /* ---------------------------------------------------------------------- */
 const PROJECTS = [
-  {
-    id: "student-budget",
-    title: "Student Budget",
-    category: "Product Design / UX", // controls which filter pill it appears under
-    badge: "Case Study",
-    comingSoon: true, // disables the link everywhere this card renders (home, work grid, carousel) and shows a "Coming Soon" badge instead — overview text stays visible
-    eyebrow: "Financial Wellness App",
-    description: "Designed an intuitive budget tracking system improving student financial adherence by 65% through behavioral UX patterns.",
-    thumbnail: "images/student-budget/STUDENT-BUDGET-01-THUMBNAIL.jpg",
-    year: "2025",
-    tall: false,
-    // Shown in the homepage featured row only.
-    homeOutcome: { label: "Outcome", stat: "92%", text: "of test users felt more in control of their finances after two weeks of use." },
-    caseStudy: {
-      tag: "Case Study",
-      indexLabel: "[01]",
-      tagline: "An adaptive budgeting app built around irregular student income, not against it.",
-      heroImage: "images/student-budget/STUDENT-BUDGET-02-HERO.jpg",
-      meta: [
-        { label: "Role", val: "Product Designer" },
-        { label: "Tools", val: "Figma, Google Sheets" },
-        { label: "Duration", val: "3 Weeks" },
-        { label: "Platform", val: "iOS & Android" },
-      ],
-      blocks: [
-        {
-          type: "twoColText",
-          index: "01 / Context",
-          navLabel: "Context",
-          navTime: "01",
-          heading: "Overview",
-          body: "Student Budget (in-app name: Panda) started with a simple observation — every budgeting app I tried assumed a steady paycheck. Students don't have that. Income arrives in bursts: a part-time shift, an allowance transfer, financial aid. Spending has to stretch unevenly across the month.\n\nI set out to design a budgeting experience built around that irregularity instead of fighting it.",
-        },
-        {
-          type: "statGrid",
-          heading: "Key Insights",
-          stats: [
-            { value: "75%", label: "of students had no consistent budgeting method" },
-            { value: "25%", label: "said their current app felt built for them" },
-            { value: "66%", label: "wanted shared or group expense splitting" },
-            { value: "3.6/5", label: "average satisfaction with existing tools" },
-          ],
-        },
-        {
-          type: "hmw",
-          heading: "Understanding the Problem",
-          items: [
-            "Adaptive rolling balances — the budget recalculates around irregular income instead of resetting on a fixed date.",
-            "Micro-incentive badges — small, non-naggy rewards for staying within a category.",
-            "Seamless group bill-splitting — splitting a grocery run or rent with roommates in two taps, not a spreadsheet.",
-          ],
-        },
-        {
-          type: "personaGrid",
-          heading: "Meet the Users",
-          people: [
-            { name: "Ananya Rao", role: "Design Student", bio: "Freelances between classes; income lands in unpredictable chunks. Wants to see, at a glance, what's actually safe to spend." },
-            { name: "Priya Nair", role: "Part-time Barista & Student", bio: "Paid weekly, spends daily. Wants the app to keep up with her pace instead of asking her to plan a month ahead." },
-            { name: "Suresh Patel", role: "Postgraduate, Scholarship-funded", bio: "Budgets around a single lump sum each semester and needs to see it stretched across 16 weeks at a glance." },
-          ],
-        },
-        {
-          type: "hmw",
-          heading: "How Might We",
-          items: [
-            "How might we design a budget that adapts to income instead of assuming it?",
-            "How might we make saving feel rewarding without being preachy?",
-            "How might we make splitting shared costs painless enough that people actually do it?",
-          ],
-        },
-        {
-          type: "evolution",
-          heading: "Design Evolution",
-          stages: [
-            { title: "Monochrome Wireframe", body: "Structure first — information hierarchy tested before a single colour was chosen." },
-            { title: "Mid-Fidelity Dark UI", body: "Introduced the dark theme and the rolling-balance visualisation, tested with 6 students." },
-            { title: "High-Fidelity UI", body: "Refined the type scale and contrast, and added the group bill-split flow." },
-            { title: "Editorial Polish", body: "Final pass on spacing, iconography and micro-copy for a calmer, less 'financial app' tone." },
-          ],
-        },
-        {
-          type: "statGrid",
-          heading: "Measurable Improvement in Financial Habits",
-          stats: [
-            { value: "+65%", label: "adherence to weekly budget" },
-            { value: "14d", label: "average time to build a saving habit" },
-            { value: "92%", label: "felt more in control after two weeks" },
-            { value: "2.4x", label: "more likely to split a shared bill in-app" },
-          ],
-        },
-        {
-          type: "quote",
-          text: "The biggest opportunity wasn't adding features — it was removing friction.",
-        },
-      ],
-    },
-  },
-
   {
     id: "panda-print",
     title: "PANDA",
@@ -775,6 +677,844 @@ const PROJECTS = [
             { k: "Design both sides", t: "A student-side promise only holds if the shop side can keep it. The equipment toggle is as important as the badge it powers." },
             { k: "Let the first version teach", t: "Version one wasn’t wasted. Putting it next to the research made the wrong question obvious." },
             { k: "Be clear about evidence", t: "Separating what I heard from what I decided made the gaps, and the next tests, easy to see." },
+          ],
+        },
+      ],
+    },
+  },
+  /* ======================================================================
+     VITTO — two sibling case studies. Same loan, seen from both ends.
+     "vitto-app" is the borrower's phone app, "vitto-dashboard" the
+     lender's desktop product. To hide one, add comingSoon: true to it.
+     ====================================================================== */
+  {
+    id: "vitto-app",
+    title: "VITTO APP",
+    category: "Product Design / UX",
+    badge: "Case Study",
+    eyebrow: "Borrower Loan App · Android",
+    description: "A loan app that answers one question: what happens next? One home card follows the loan from the first visit to the last EMI, including the moments when the answer is no.",
+    thumbnail: "images/vitto-app/VITTO-01-THUMBNAIL.jpg",
+    year: "2026",
+    tall: false,
+    homeOutcome: {
+      label: "What Changed",
+      stat: null,
+      text: "One home card now follows the loan through 17 states, and every dead end says what comes next.",
+    },
+    caseStudy: {
+      tag: "Case Study",
+      indexLabel: "[05]",
+      tagline: "What happens next?",
+      heroImage: "images/vitto-app/VITTO-02-HERO.jpg",
+      heroLayout: "editorial",
+      editorialHero: {
+        headline: "A loan app that answers one question: what happens next?",
+        summary: "Vitto makes the software lenders use to run loans. Borrowers meet it as a phone app. I designed the journey from choosing a language to paying the last EMI (the monthly instalment), and put most of the effort where the app was weakest: after someone applies, when they are waiting, owe money, or have been turned down.",
+        stage: { image: "images/vitto-app/VITTO-30-HERO-DEVICES.webp", w: 1520, h: 1310, from: "#D92350", mid: "#B31238", to: "#6E0A24" },
+        alt: "Three phones showing the Vitto home screen at different points of one loan: pre-credit assessment, loan offer and payment made",
+        caption: "Above: one home screen at three points in the same loan. Only the top card changes. Some figures are hidden or replaced with sample data.",
+      },
+      meta: [
+        { label: "Role", val: "Product designer, borrower app" },
+        { label: "Platform", val: "Android app" },
+        { label: "Scope", val: "Onboarding · Application · Offer · Signing · Repayment" },
+        { label: "Tools", val: "Figma" },
+        { label: "Year", val: "2026" },
+        { label: "Status", val: "Designs and prototype, no usage results" },
+      ],
+      sibling: {
+        id: "vitto-dashboard",
+        kicker: "The other side of this loan",
+        title: "Someone has to review that application.",
+        text: "While the borrower sees “Pre-credit assessment”, a credit officer sees a file with two steps left. See the dashboard they work in.",
+        cta: "View the dashboard",
+        image: "images/vitto-app/VITTO-22-SAME-STAGE.jpg",
+        alt: "The same loan stage in both products: a pre-credit card on the borrower’s phone, and a pre-credit row in the officer’s list",
+      },
+      blocks: [
+        {
+          type: "brief",
+          heading: "The short version",
+          items: [
+            { k: "Problem", t: "Home kept selling loans to people who already had one." },
+            { k: "The call", t: "Give the top of home to the borrower’s own loan, in every state, including rejection." },
+            { k: "What it cost", t: "Promotions lost the best spot on the screen, and one card can lead with only one loan." },
+            { k: "Still unproven", t: "No borrower has tested it. The page says what I’d measure and what would change my mind." },
+          ],
+        },
+
+        /* ================= 01 PROBLEM ================= */
+        {
+          type: "chapter",
+          num: "01",
+          label: "The problem",
+          navLabel: "Problem",
+          navTime: "01",
+          heading: "After you apply, the question changes.",
+          lede: "Before applying, a borrower asks “how much can I get?” After applying, the question is “what’s happening?”, and it stays that way until the last EMI is paid. The earlier home screen was still answering the first question.",
+        },
+        {
+          type: "compare",
+          cols: "minmax(0, 360px) minmax(0, 360px)",
+          beforeTag: "Earlier home",
+          afterTag: "Redesigned home",
+          before: {
+            src: "images/vitto-app/VITTO-03-HOME-BEFORE-REJECTED.jpg",
+            aspect: "824/1500",
+            alt: "Earlier home screen after a rejection. It says the borrower can reapply after 60 days, with a red Apply Now button directly below",
+            label: "Two messages",
+            caption: "“You can reapply after 60 days”, then a red Apply Now button",
+          },
+          after: {
+            src: "images/vitto-app/VITTO-12-HOME-REJECTED.jpg",
+            aspect: "824/1500",
+            alt: "Redesigned home screen after a rejection, with one card giving the reason, the waiting time and a button to reach support",
+            label: "One message",
+            caption: "what happened, when to come back, and who to ask",
+          },
+          verdict: "The old screen described the product. The borrower needed it to describe their loan.",
+        },
+        {
+          type: "statement",
+          label: "The real problem",
+          text: "Someone who has already applied doesn’t need a better pitch. They need to know where they stand.",
+          points: [
+            { k: "Status", t: "Where is my application right now?" },
+            { k: "Action", t: "Is anyone waiting on me?" },
+            { k: "Money", t: "What do I owe, and when?" },
+          ],
+        },
+
+        /* ================= 02 REVIEW ================= */
+        {
+          type: "chapter",
+          num: "02",
+          label: "Reviewing the app",
+          navLabel: "Review",
+          navTime: "02",
+          heading: "What the earlier screens were telling people.",
+          lede: "I had no access to borrowers, so this isn’t user research. I went through the earlier screens state by state and asked what each one would mean to someone who had just opened it.",
+        },
+        {
+          type: "insights",
+          items: [
+            {
+              observation: "“Apply for a Business Loan” stayed on home after a rejection and during repayment.",
+              insight: "The layout was built around the product, not the person’s loan.",
+              opportunity: "Let the loan decide what home shows.",
+              response: "One card at the top that changes with the loan.",
+            },
+            {
+              observation: "Status, reminders, tips and promotions were separate cards that moved around between states.",
+              insight: "The most important message had no fixed place.",
+              opportunity: "Give status one permanent position.",
+              response: "The top card always holds status. Everything below stays put.",
+            },
+            {
+              observation: "A rejection gave a waiting period, and the app still offered the button.",
+              insight: "Dead ends were treated as errors, not as part of the journey.",
+              opportunity: "Design the “no” as carefully as the “yes”.",
+              response: "Separate cards for waiting, rejected and expired.",
+            },
+          ],
+          note: "A review of existing screens, not findings from borrowers. Each row reads left to right, from what I saw to what I designed.",
+        },
+
+        /* ================= 03 JOURNEY ================= */
+        {
+          type: "chapter",
+          num: "03",
+          label: "Structuring the journey",
+          navLabel: "Journey",
+          navTime: "03",
+          heading: "From language to last EMI.",
+          lede: "The full flow has seven steps, and applying is only the third. So I spent the effort on steps four to seven. Business and personal loans share the structure and most of the screens, 100 in one flow and 99 in the other. Only the proof changes.",
+        },
+        {
+          type: "flow",
+          heading: "The borrower’s journey",
+          steps: [
+            { title: "Choose a language", body: "English, Hindi, Marathi, Bengali or Gujarati." },
+            { title: "Check an amount", body: "Slide from ₹10,000 to ₹5,00,000." },
+            { title: "Apply", body: "Purpose, amount, PAN and personal details." },
+            { title: "Add documents", body: "KYC, bank statement, photos and papers.", key: true },
+            { title: "Accept the offer", body: "Amount, tenure and EMI on one card." },
+            { title: "Sign", body: "Bank details, Autopay, then the agreement.", key: true },
+            { title: "Repay", body: "Pay each EMI and see what’s left." },
+          ],
+          note: "Highlighted steps ask the most of the borrower.",
+        },
+        {
+          type: "lenses",
+          items: [
+            {
+              label: "Business loan",
+              title: "Prove the business exists.",
+              points: ["GST and Udyam registration papers", "Photos of the business and home", "A co-borrower and a business details form"],
+            },
+            {
+              label: "Personal loan",
+              title: "Prove the salary exists.",
+              points: ["Recent salary slips", "Company details", "A reference contact"],
+            },
+          ],
+        },
+
+        /* ================= 04 ONE CARD ================= */
+        {
+          type: "chapter",
+          num: "04",
+          label: "The main decision",
+          navLabel: "One card",
+          navTime: "04",
+          heading: "One card that follows the loan.",
+          lede: "Home has one job after someone applies: say what’s happening. So one card does that, always in the same place.",
+        },
+        {
+          type: "decision",
+          num: "4.1",
+          title: "Change the card, not the page",
+          src: "images/vitto-app/VITTO-19-ONE-CARD.jpg",
+          aspect: "1600/960",
+          alt: "Three home screens side by side with the top card outlined in yellow: application sent, offer ready and payment late. Everything below the card is the same",
+          problem: "Status, offers, dues and rejections all competed with fixed promotional cards for the same space.",
+          decision: "The top of home is one card that changes with the loan. The rest of the page stays where it is.",
+          rationale: "Someone who opens the app once a month shouldn’t have to look for the part that changed. It’s always the same card.",
+          tradeoff: "One card can lead with only one loan. A borrower with several has to swipe, so the most urgent loan needs to come first.",
+          result: "17 home states from one layout: nine from first visit to active loan, five for repayment, and three for when a loan can’t go ahead.",
+        },
+        {
+          type: "stateScrubber",
+          kicker: "Try it",
+          heading: "Move through one loan",
+          body: "Pick a moment. Watch how little of the screen changes.",
+          aspect: "824/1560",
+          states: [
+            { group: "Applying", label: "First visit", src: "images/vitto-app/VITTO-04-HOME-FIRST-VISIT.jpg", title: "How much can I get?", text: "The only state that sells. A slider and one button.", alt: "Home on first visit with a loan amount slider and Apply Now" },
+            { group: "Applying", label: "Submitted", src: "images/vitto-app/VITTO-05-HOME-SUBMITTED.jpg", title: "Did it go through?", text: "Yes, and here are the four stages ahead.", alt: "Home with Application Submitted and a four-step tracker on step one" },
+            { group: "Applying", label: "Pre-credit", src: "images/vitto-app/VITTO-06-HOME-PRECREDIT.jpg", title: "Is anything happening?", text: "The lender is checking documents before deciding. The tracker moves to step two.", alt: "Home with Pre-Credit Assessment and the tracker on step two" },
+            { group: "Applying", label: "Offer", src: "images/vitto-app/VITTO-07-HOME-OFFER.jpg", title: "What did I get?", text: "Amount, tenure and monthly EMI, before anything else.", alt: "Home with a loan offer showing amount, tenure and monthly EMI" },
+            { group: "Repaying", label: "Due", src: "images/vitto-app/VITTO-08-HOME-DUE.jpg", title: "Do I need to do something?", text: "Autopay will take it. Keep enough balance, or pay now.", alt: "Home with an EMI due, an Autopay note and Pay Now" },
+            { group: "Repaying", label: "Overdue", src: "images/vitto-app/VITTO-09-HOME-OVERDUE.jpg", title: "How bad is it?", text: "It’s late, extra charges are possible, and one button fixes it.", alt: "Home with an overdue EMI and Pay Now" },
+            { group: "Repaying", label: "Paid", src: "images/vitto-app/VITTO-10-HOME-PAID.jpg", title: "Did my payment work?", text: "Yes. No button, because there’s nothing left to do.", alt: "Home with an EMI marked as paid and a thank-you message" },
+            { group: "Can’t go ahead", label: "Waiting", src: "images/vitto-app/VITTO-11-HOME-WAITING.jpg", title: "When can I try again?", text: "A date and a progress bar. The button is off until then.", alt: "Home with Apply Again in 15 Days, a progress bar and a disabled button" },
+            { group: "Can’t go ahead", label: "Rejected", src: "images/vitto-app/VITTO-12-HOME-REJECTED.jpg", title: "Why not?", text: "A reason, a waiting time and a person to talk to.", alt: "Home saying the loan can’t move forward, with a support button" },
+            { group: "Can’t go ahead", label: "Expired", src: "images/vitto-app/VITTO-13-HOME-EXPIRED.jpg", title: "What happened to it?", text: "It ran out of time, and that wasn’t the borrower’s fault.", alt: "Home saying the loan application expired, with a support button" },
+          ],
+        },
+
+        /* ================= 05 NO ================= */
+        {
+          type: "chapter",
+          num: "05",
+          label: "When it can’t go ahead",
+          navLabel: "Saying no",
+          navTime: "05",
+          heading: "A “no” that says what comes next.",
+          lede: "Rejection is when a borrower most needs a clear next step. It’s also the easiest moment to lose their trust. Each dead end now has its own card and one next step.",
+        },
+        {
+          type: "ledger",
+          columns: [
+            { label: "Waiting", items: ["Says when: a date and a bar that fills", "Apply button is visible but off", "No blame, just a rule explained"] },
+            { label: "Rejected", items: ["Says why, in one line", "Says when to come back", "Leads to a person, not another form"] },
+            { label: "What’s still weak", muted: true, items: ["“Because CIBIL” means little to many people. “Your credit score is below what this loan needs” is clearer", "The expired card says you can reapply, but its only button goes to support"] },
+          ],
+        },
+
+        /* ================= 06 SIGNING ================= */
+        {
+          type: "chapter",
+          num: "06",
+          label: "Signing",
+          navLabel: "Signing",
+          navTime: "06",
+          heading: "Read it, then sign it.",
+          lede: "A loan agreement is a long legal document. The signature is an OTP, a one-time code typed on a phone. That makes it very easy to sign something you haven’t read.",
+        },
+        {
+          type: "decision",
+          num: "6.1",
+          title: "The four facts come before the PDF",
+          src: "images/vitto-app/VITTO-20-SUMMARY-CLOSEUP.jpg",
+          aspect: "1600/900",
+          alt: "Two screens: the sanction step listing bank details, repayment mandate and loan agreement, and the agreement summary with amount, tenure, instalment and frequency",
+          problem: "The agreement was a PDF. The facts a borrower cares about were somewhere inside it.",
+          decision: "Show a summary first: amount, tenure, instalment and how often. The full PDF is one tap away, and a tick box comes before the code is sent.",
+          rationale: "Knowing what you’re signing shouldn’t depend on reading a full contract on a small screen.",
+          tradeoff: "One more screen between the borrower and the money.",
+          result: "Bank details, Autopay and the agreement sit under one step, so all three jobs are visible from the start.",
+        },
+        {
+          type: "phoneFlow",
+          label: "Task",
+          heading: "From approved to signed",
+          body: "Three jobs in one list, then the agreement in three short screens.",
+          screens: [
+            { src: "images/vitto-app/VITTO-14-SIGN-CHECKLIST.jpg", alt: "Sanction step with three jobs: bank details, repayment mandate and loan agreement", caption: "Three jobs, one list" },
+            { src: "images/vitto-app/VITTO-15-SIGN-SUMMARY.jpg", alt: "Agreement summary with a link to the full PDF and a tick box", caption: "Summary first" },
+            { src: "images/vitto-app/VITTO-16-SIGN-OTP.jpg", alt: "Six boxes for the one-time code", caption: "Sign with a code" },
+            { src: "images/vitto-app/VITTO-17-SIGN-DONE.jpg", alt: "Agreement signed successfully", caption: "Clear confirmation" },
+          ],
+        },
+
+        /* ================= 07 LENDERS ================= */
+        {
+          type: "chapter",
+          num: "07",
+          label: "Several lenders",
+          navLabel: "Lenders",
+          navTime: "07",
+          heading: "One application, several answers.",
+          lede: "One application can go to more than one lender. Each replies at its own pace, and they don’t always agree.",
+        },
+        {
+          type: "decision",
+          num: "7.1",
+          title: "Keep it one loan",
+          src: "images/vitto-app/VITTO-21-LENDER-CARDS.jpg",
+          aspect: "1600/960",
+          alt: "Loan details listing three lenders with their own status, next to one lender’s card opened to show the remaining steps",
+          problem: "Three lenders could mean three applications to follow.",
+          decision: "One loan page lists every lender as a card with its own status. Open a card for the steps left, a link to that lender, or the reason for a rejection.",
+          rationale: "To the borrower it’s still one loan. The split is the system’s problem, not theirs.",
+          tradeoff: "The page has two levels of status, one for the loan and one per lender. The wording has to keep them apart.",
+        },
+
+        {
+          type: "dataTable",
+          heading: "What I said no to",
+          head: ["Option", "What I did instead", "Why"],
+          rows: [
+            ["Keep separate cards for status, tips and offers", "One card that always holds status", "The most important message had no fixed place."],
+            ["Keep Apply Now active after a rejection", "A visible button that stays off until the date", "Offering an action that will fail costs more trust than waiting."],
+            ["Open the agreement as a PDF", "Four facts first, PDF one tap away", "Consent needs understanding, not just access."],
+            ["Treat each lender as its own application", "One loan, with a status for each lender", "The split is the system’s, not the borrower’s."],
+          ],
+        },
+
+        /* ================= 08 SYSTEM ================= */
+        {
+          type: "chapter",
+          num: "08",
+          label: "One system, two products",
+          navLabel: "System",
+          navTime: "08",
+          heading: "Same system, different job.",
+          lede: "The lender’s dashboard shares the app’s typeface, status colours and stage names. It doesn’t copy its habits. A phone in one person’s hand and a screen someone uses all day need different things from the same parts.",
+        },
+        {
+          type: "systemTwins",
+          items: [
+            { kind: "button", label: "The main button", why: "White on the app’s red measures 4.28:1, under the 4.5:1 minimum. The dashboard uses a slightly deeper red that reaches 5.0:1. The app should follow." },
+            { kind: "progress", label: "Showing progress", why: "The borrower wants to feel the loan moving. The officer wants to know what to do next." },
+            { kind: "status", label: "Bad news", why: "The same red text means the same thing in both. A word always carries the meaning, never the colour alone." },
+          ],
+          close: "Consistent doesn’t mean identical.",
+        },
+
+        /* ================= 09 VALIDATION ================= */
+        {
+          type: "chapter",
+          num: "09",
+          label: "Reflection",
+          navLabel: "Reflection",
+          navTime: "09",
+          heading: "What holds up, and what still needs testing.",
+          lede: "No borrower has tested this prototype. So I’ve separated what I checked from what I judged, and set out how I’d find out if I was wrong.",
+        },
+        {
+          type: "ledger",
+          columns: [
+            { label: "Checked", items: ["Every state has one clear message", "Each dead end has a next step", "Colour contrast, measured from the file"] },
+            { label: "My judgement", items: ["One card for every state", "A summary before the agreement", "One page for several lenders"] },
+            { label: "Next to test", muted: true, items: ["Do borrowers understand why they were rejected?", "Does the agreement summary get read?", "Does it work as well in Hindi, where text runs longer?"] },
+          ],
+        },
+        {
+          type: "dataTable",
+          heading: "How I’d judge it, once it ships",
+          intro: "Nothing here has been measured. These are the signals I’d ask for before calling it a success.",
+          head: ["Question", "What I’d watch", "What would change my mind"],
+          rows: [
+            ["Does home answer “what’s happening?”", "Support contacts that only ask for loan status", "People still call, which means the card’s words don’t explain enough"],
+            ["Does the “no” keep trust?", "How many rejected borrowers return after the waiting period", "They retry early or leave for good"],
+            ["Do people read what they sign?", "How many open the full agreement, and whether they can state their EMI afterwards", "They tap through the summary as quickly as they did the PDF"],
+          ],
+        },
+        {
+          type: "evolution",
+          heading: "What I’d do next, in this order",
+          stages: [
+            { title: "Fix the “Due” label", body: "It measures 2.15:1, far below the 4.5:1 minimum, and it tells someone they owe money. Small change, highest harm if missed." },
+            { title: "Rewrite the lending words", body: "“CIBIL”, “sanctioned” and “pre-credit” need plain versions before anyone translates them." },
+            { title: "Test the rejection card with borrowers", body: "It carries the most risk and rests entirely on my judgement." },
+            { title: "Decide which loan leads", body: "A rule for people with more than one loan. My starting point: overdue first, then due soonest." },
+          ],
+        },
+        {
+          type: "statement",
+          label: "What I learned",
+          text: "The most useful screens weren’t the ones that sell the loan. They were the ones people see while they wait.",
+          points: [
+            { k: "Design the waiting", t: "Most of a loan’s life is spent between actions. That’s where the app has to be clearest." },
+            { k: "Give status a home", t: "When the answer always sits in one place, nobody has to search for it." },
+            { k: "Write the “no” first", t: "If the hardest message is clear, the easy ones follow." },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    id: "vitto-dashboard",
+    title: "VITTO DASHBOARD",
+    category: "Product Design / UX",
+    badge: "Case Study",
+    eyebrow: "Lender Dashboard & Design System",
+    description: "One dashboard was doing three people’s jobs. I redesigned it around who has to act next, and built the design system it needed first.",
+    thumbnail: "images/vitto-dashboard/VITTO-27-THUMBNAIL.jpg",
+    year: "2026",
+    tall: false,
+    homeOutcome: {
+      label: "What Changed",
+      stat: null,
+      text: "One home screen became three, each opening on that person’s work, all built on a design system that can be checked by count.",
+    },
+    caseStudy: {
+      tag: "Case Study",
+      indexLabel: "[08]",
+      tagline: "What needs me today?",
+      heroImage: "images/vitto-dashboard/VITTO-27-THUMBNAIL.jpg",
+      heroLayout: "editorial",
+      editorialHero: {
+        headline: "One dashboard was doing three people’s jobs.",
+        summary: "Credit officers, branch managers and credit heads open the same Vitto dashboard every morning with different questions. I redesigned it around who has to act next. First I had to build the design system that made that possible.",
+        stage: { image: "images/vitto-dashboard/VITTO-31-HERO-DEVICES.webp", w: 1720, h: 1310, from: "#7A1838", mid: "#4A0E20", to: "#1E060D" },
+        alt: "The credit officer’s dashboard, opening on four approvals, two documents to check and nine promises to pay. Beside it, the borrower’s phone shows the same loan being reviewed",
+        caption: "Above: My insights, the credit officer’s view. It opens on what is waiting for them. All figures are sample data.",
+      },
+      meta: [
+        { label: "Role", val: "Product design · Design system · Accessibility" },
+        { label: "Platform", val: "Desktop web" },
+        { label: "Scope", val: "Insights · Customising · AI assistant · Applications" },
+        { label: "Timeline", val: "Nov 2026 to 1 Dec 2026" },
+        { label: "Tools", val: "Figma" },
+        { label: "Status", val: "Prototype of 167 screens, no usage results" },
+      ],
+      sibling: {
+        id: "vitto-app",
+        kicker: "The other side of this loan",
+        title: "See what the borrower sees while they wait.",
+        text: "Every row in the officer’s list is a person looking at a phone, wondering what’s happening. See the app they’re holding.",
+        cta: "View the app",
+        image: "images/vitto-app/VITTO-22-SAME-STAGE.jpg",
+        alt: "The same loan stage in both products: a pre-credit card on the borrower’s phone, and a pre-credit row in the officer’s list",
+      },
+      blocks: [
+        {
+          type: "brief",
+          heading: "The short version",
+          items: [
+            { k: "Problem", t: "One home screen served three roles, so it served none of them well." },
+            { k: "The call", t: "Pause the screens, fix the design system, then split home by who has to act." },
+            { k: "What it cost", t: "Time before anything visible, and three pages that have to agree with each other." },
+            { k: "Still unproven", t: "No officer has tested it. The page says what I’d measure and what would change my mind." },
+          ],
+        },
+
+        /* ================= 01 PROBLEM ================= */
+        {
+          type: "chapter",
+          num: "01",
+          label: "The problem",
+          navLabel: "Problem",
+          navTime: "01",
+          heading: "Three jobs, one home screen.",
+          lede: "Vitto builds the software that banks, NBFCs and microfinance lenders use to run loans. Inside those companies, very different people open the same dashboard. Its home screen carried a bit of what each one needed, so everyone had to look past most of it.",
+        },
+        {
+          type: "lenses",
+          items: [
+            { label: "Credit officer", title: "“Which files are waiting for me?”", points: ["Approves or rejects applications", "Works from a queue", "Needs the next step, not a trend"] },
+            { label: "Branch manager", title: "“What has to happen today?”", points: ["Payments due, documents to chase", "Works by the end of the day", "Needs a link into each queue"] },
+            { label: "Credit head", title: "“Is the loan book healthy?”", points: ["Watches repayment and risk", "Works across branches", "Needs to see who is slipping"] },
+          ],
+        },
+        {
+          type: "statement",
+          label: "The real problem",
+          text: "The dashboard showed information. It never said whose turn it was.",
+        },
+
+        /* ================= 02 EVIDENCE ================= */
+        {
+          type: "chapter",
+          num: "02",
+          label: "What I had to work with",
+          navLabel: "Evidence",
+          navTime: "02",
+          heading: "No access to users, so I read the product instead.",
+          lede: "The people who use this dashboard work inside the lending companies, and I had no access to them. The three roles above come from the product and the team, not from interviews. I built the best picture I could from four sources.",
+        },
+        {
+          type: "ledger",
+          columns: [
+            { label: "What I used", items: ["The live product, screen by screen", "Years of the team’s internal product notes", "Engineering’s own reference screens", "Review sessions with stakeholders"] },
+            { label: "What that’s good for", items: ["Finding where the product contradicts itself", "Learning what had been asked for before", "Knowing what could be built"] },
+            { label: "What it can’t tell me", muted: true, items: ["What an officer actually does first", "Which numbers a credit head trusts", "Whether the new names make sense to them"] },
+          ],
+        },
+
+        /* ================= 03 SYSTEM FIRST ================= */
+        {
+          type: "chapter",
+          num: "03",
+          label: "The system came first",
+          navLabel: "Audit",
+          navTime: "03",
+          heading: "My first screens looked fine. Nobody could have built them.",
+          lede: "I checked my early dashboard concepts against the company’s official design file. Almost nothing matched. So I stopped drawing screens and audited the file itself.",
+        },
+        {
+          type: "statGrid",
+          stats: [
+            { value: "0 / 1,685", label: "colours in my early concepts that matched the official file" },
+            { value: "0 / 673", label: "text layers that matched" },
+            { value: "0 / 208", label: "components that matched" },
+            { value: "13", label: "gaps in the official file itself" },
+          ],
+        },
+        {
+          type: "insights",
+          items: [
+            { observation: "No shared text or shadow styles.", insight: "Every screen set its own sizes.", opportunity: "Name the sizes once.", response: "11 text styles and 3 shadows." },
+            { observation: "Broken colour tokens, one with a typo in the brand red.", insight: "Components pointed at the wrong value.", opportunity: "Rebuild tokens in layers.", response: "Raw value, then job, then component." },
+            { observation: "Components existed for mobile only.", insight: "The dashboard had nothing to build with.", opportunity: "Build a web set.", response: "Tables, dialogs, filters, page frame and cards." },
+            { observation: "White on the brand red measured 4.28:1.", insight: "Every main button missed the 4.5:1 minimum.", opportunity: "Fix it at the source.", response: "A deeper red for buttons, at 5.0:1." },
+          ],
+          note: "Four of the 13 gaps. The others include six corner sizes, three families of status label and no spacing scale.",
+        },
+
+        /* ================= 04 SYSTEM ================= */
+        {
+          type: "chapter",
+          num: "04",
+          label: "Design System 2.0",
+          navLabel: "System",
+          navTime: "04",
+          heading: "A system with jobs, not just values.",
+          lede: "A raw value gets a name, the name gets a job, and components only ask for the job. A button doesn’t ask for “red 600”. It asks for “primary action”. By mid-November the set held 170 variables, each with a description and its name in code.",
+        },
+        {
+          type: "figure",
+          src: "images/vitto-dashboard/VITTO-19-DS-COMPONENTS.jpg",
+          aspect: "1920/1200",
+          alt: "Design System 2.0 overview with colours by job, type styles, buttons, loan status labels, form fields and a card",
+          label: "Design System 2.0",
+          caption: "Colours named by job, with type, buttons, statuses, fields and cards.",
+        },
+        {
+          type: "defList",
+          heading: "The foundations",
+          items: [
+            { label: "Type", value: "Noto Sans, 11 styles, from Heading 1 at 32/40 to Label at 12/16" },
+            { label: "Body text", value: "14/22, with a strong version at 14/24" },
+            { label: "Spacing", value: "2, 4, 8, 12, 16, 20, 24 and 32" },
+            { label: "Corners", value: "5, 12, 16 and full" },
+            { label: "Tables", value: "44 px header, 56 px rows" },
+            { label: "Page frame", value: "240 px sidebar, 64 px top bar, 40 px between sections" },
+          ],
+        },
+        {
+          type: "cardGrid",
+          heading: "Rules that travel with the components",
+          cols: 2,
+          items: [
+            { title: "One main button per page", body: "If two things are red, neither is the main thing." },
+            { title: "Status always has a word", body: "Colour helps you scan. The word tells you." },
+            { title: "Only status gets colour", body: "Category labels stay grey. A red category label reads as an error." },
+            { title: "Delete goes last", body: "At the end of the menu, after a divider, and it asks first." },
+          ],
+        },
+        {
+          type: "decision",
+          num: "4.1",
+          title: "Check it with a tool, not by eye",
+          problem: "A design system drifts one pasted colour at a time.",
+          decision: "A small Figma plugin that checks any screen against six rules: colour, text, shadow, components, corners and spacing.",
+          rationale: "“Looks consistent” is an opinion. A count isn’t.",
+          tradeoff: "It checks that a token was used, not that it was the right one.",
+          result: "On the rebuilt screens: 3,610 of 3,611 colours, 1,497 of 1,497 text layers and 429 of 429 components. The one miss was a grey inside the official checkbox.",
+        },
+
+        /* ================= 05 SHARED ================= */
+        {
+          type: "chapter",
+          num: "05",
+          label: "One system, two products",
+          navLabel: "Two products",
+          navTime: "05",
+          heading: "Same system, different job.",
+          lede: "The borrower app and this dashboard come from one family, a generation apart. The app uses Vitto’s original colours. The system I built for the web grew out of the same base and fixed what failed. The useful question wasn’t “do they match?” but “should they, here?”",
+        },
+        {
+          type: "systemTwins",
+          items: [
+            { kind: "button", label: "The main button", why: "Same button, readable label. I proposed the deeper red. It was still waiting for approval when I left." },
+            { kind: "progress", label: "Showing progress", why: "Feeling progress and acting on it are different needs." },
+          ],
+          table: {
+            heading: "Where they differ, and why",
+            head: ["", "Borrower app", "Dashboard", "Why"],
+            rows: [
+              ["Where red goes", "Header, buttons, active tab", "One main action per page", "A phone screen has one job. A dashboard has dozens, so red has to be saved."],
+              ["Teal", "A finished step", "Money sent, in charts", "A darker shade stays visible in thin chart lines."],
+              ["Navigation", "Bottom bar, five tabs", "Sidebar, seven modules", "Thumb reach against breadth."],
+              ["Density", "One card at a time", "56 px table rows", "One loan against hundreds."],
+              ["Button text", "16/24", "14/20 on small buttons", "Touch against mouse."],
+            ],
+          },
+          close: "Consistent doesn’t mean identical.",
+        },
+
+        /* ================= 06 THREE VIEWS ================= */
+        {
+          type: "chapter",
+          num: "06",
+          label: "The main decision",
+          navLabel: "Three views",
+          navTime: "06",
+          heading: "Three views instead of one.",
+          lede: "I split home by who is looking at it. Each view opens on the first thing that person has to do.",
+        },
+        {
+          type: "roleSwitcher",
+          aspect: "1440/900",
+          roles: [
+            { label: "Credit officer", question: "Which files are waiting for me?", opens: "My insights opens on “Waiting on you”: approvals, documents to check and promises to pay.", src: "images/vitto-dashboard/VITTO-21-MY-INSIGHTS.jpg", alt: "My insights with four approvals, two documents and nine promises to pay waiting" },
+            { label: "Branch manager", question: "What has to happen today?", opens: "Operations insights opens on today’s work. Every card links to the queue behind it.", src: "images/vitto-dashboard/VITTO-23-OPERATIONS.jpg", alt: "Operations insights with loan requests, approval reviews and documents to verify" },
+            { label: "Credit head", question: "Is the loan book healthy?", opens: "Management overview opens on eight numbers, compared with last month. Where a change is good or bad, it says so in words.", src: "images/vitto-dashboard/VITTO-22-MANAGEMENT.jpg", alt: "Management overview with portfolio, repayment and risk figures, most marked better" },
+          ],
+        },
+        {
+          type: "decision",
+          num: "6.1",
+          title: "Split by person, not by topic",
+          problem: "One home for three roles meant each had to dig for their own answer.",
+          decision: "Three views, each named for its use and opening on that person’s first task.",
+          rationale: "The first thing on the screen should be the first thing you do.",
+          tradeoff: "Three pages to maintain, and three places where the same number has to agree.",
+        },
+
+        /* ================= 07 TRUST ================= */
+        {
+          type: "chapter",
+          num: "07",
+          label: "Trusting the data",
+          navLabel: "Data age",
+          navTime: "07",
+          heading: "Say how old the data is.",
+          lede: "The loan map had an unlabelled pause button, left over from a replay feature. It made current data look like a recording.",
+        },
+        {
+          type: "decision",
+          num: "7.1",
+          title: "From “Live” to “Updated 10:42 am”",
+          src: "images/vitto-dashboard/VITTO-28-DATA-AGE.jpg",
+          aspect: "1660/350",
+          alt: "Close-up of the page header, with Updated 10:42 am and a refresh button beside Customise and Add card",
+          problem: "Nobody could tell whether a number was from now or from this morning.",
+          decision: "Every page opens on current data. I first marked it with a “Live” badge, then replaced that with the time of the last update and a refresh button.",
+          rationale: "“Live” is a promise. A time is a fact, and it tells an officer whether to refresh before acting.",
+          tradeoff: "It admits the data can be a few minutes old.",
+        },
+
+        /* ================= 08 CUSTOMISE ================= */
+        {
+          type: "chapter",
+          num: "08",
+          label: "Customising",
+          navLabel: "Customise",
+          navTime: "08",
+          heading: "Change it where you see it.",
+          lede: "Each person had to be able to arrange their own page. It took three attempts to make that feel simple.",
+        },
+        {
+          type: "evolution",
+          heading: "Three attempts",
+          stages: [
+            { title: "A separate mode", body: "Sections with move and remove controls, plus a gallery to pick from. It worked, but it felt like leaving your page to edit it." },
+            { title: "A side panel", body: "Every card listed in a panel. You changed a list and watched the page. Two places to look at once." },
+            { title: "On the page", body: "Handles on the cards themselves. You move the thing you’re looking at." },
+          ],
+        },
+        {
+          type: "workflow",
+          label: "Final version",
+          heading: "Customise in place",
+          body: "Cards can be moved, resized and removed where they are. Adding a card became its own button, so it never needs edit mode.",
+          points: ["Dragging is never the only way: every card has arrows and a menu", "Rows close up when a card leaves", "Every removal has Undo"],
+          src: "images/vitto-dashboard/VITTO-24-CUSTOMISE.jpg",
+          aspect: "1440/900",
+          alt: "My insights in customise mode, with a handle, arrows and a menu above every card",
+          caption: "Controls sit above each card, so they never cover its content.",
+        },
+
+        /* ================= 09 AI ================= */
+        {
+          type: "chapter",
+          num: "09",
+          label: "Vitto AI",
+          navLabel: "Assistant",
+          navTime: "09",
+          heading: "An assistant that helps, not decides.",
+          lede: "The brief asked for the whole dashboard to work by voice. Taken literally, that includes approving loans.",
+        },
+        {
+          type: "decision",
+          num: "9.1",
+          title: "Voice can open an approval. It can’t give one.",
+          src: "images/vitto-dashboard/VITTO-25-VOICE-CONFIRM.jpg",
+          aspect: "1120/900",
+          maxWidth: 860,
+          alt: "After a voice request to approve a loan, a dialog asks the officer to confirm. The voice bar says: Voice can’t approve on its own",
+          problem: "Speech gets misheard. A wrong filter is easy to undo. A wrong approval is somebody’s loan.",
+          decision: "Vitto AI can find, filter, summarise and open things. Approving needs a person to confirm, and sending money needs a typed OTP.",
+          rationale: "The cost of a mistake should decide how much the assistant may do alone.",
+          tradeoff: "The most impressive demo, approving a loan by voice, isn’t there.",
+        },
+        {
+          type: "figure",
+          src: "images/vitto-dashboard/VITTO-29-AI-ANSWER.jpg",
+          aspect: "2160/1350",
+          alt: "Vitto AI panel over My insights. Asked why disbursement dropped in November, it answers that it has not dropped yet and shows its source",
+          label: "Vitto AI",
+          caption: "Every answer names its source. Here it also corrects the question: the month isn’t over yet.",
+        },
+
+        /* ================= 10 APPLICATIONS ================= */
+        {
+          type: "chapter",
+          num: "10",
+          label: "Loan applications",
+          navLabel: "Applications",
+          navTime: "10",
+          heading: "Whose turn is it?",
+          lede: "This is where the borrower’s application lands. Drafts and submitted requests were two separate lists, and neither showed who had to act. I had designed seven screens of this part when my time at Vitto ended. More were planned.",
+        },
+        {
+          type: "workflow",
+          label: "Credit officer",
+          heading: "One list that opens on your work",
+          body: "Each row gives the stage, the next step in words, the result of the credit checks and how long it has waited.",
+          points: ["Opens on “Waiting on me”", "Late files are marked in words and colour", "Drafts moved to their own tab"],
+          src: "images/vitto-dashboard/VITTO-26-APPLICATIONS.jpg",
+          aspect: "1440/900",
+          alt: "Applications list on the Waiting on me tab, with stage, next step, credit rules, assignee and waiting time in each row",
+          caption: "Applications, waiting on me. Phone numbers and totals are hidden.",
+        },
+        {
+          type: "platforms",
+          heading: "The same loan, from both sides",
+          columns: [
+            { surface: "Borrower · phone", title: "What’s happening?", why: "Progress, in the borrower’s words.", tasks: ["Application submitted", "Pre-credit assessment", "Sign your agreement"] },
+            { surface: "Officer · dashboard", title: "What do I do next?", why: "The same stages, with the next action.", tasks: ["Applied. Next: start pre-credit checks", "Pre-credit. 2 of 4 steps, next: verify bank statement", "Sanctioned. Next: borrower signs the agreement"] },
+          ],
+          shared: "Both sides use the same stage names. If a borrower calls and says “pre-credit”, the officer is looking at the same word.",
+        },
+        {
+          type: "lenses",
+          items: [
+            { label: "Ready to lend", title: "“Active” wasn’t enough.", points: ["A loan product could be active with parts missing", "A new check counts what’s ready", "It names the missing part"] },
+            { label: "Credit rules", title: "“BRE” made sense to engineers.", points: ["It stood for Business Rule Engine", "Renamed to what it does", "Each rule explained in plain words"] },
+          ],
+        },
+
+        /* ================= 11 ROUNDS ================= */
+        {
+          type: "chapter",
+          num: "11",
+          label: "How it evolved",
+          navLabel: "Rounds",
+          navTime: "11",
+          heading: "Six rounds, none overwritten.",
+          lede: "Each round got its own dated page, with the reasons written beside the screens. If someone asks why a chart changed, the answer is on a page with a date on it.",
+        },
+        {
+          type: "evolution",
+          heading: "What changed each time",
+          stages: [
+            { title: "Rebuild", body: "Moved my concepts onto the official system." },
+            { title: "Staging prototype", body: "37 screens. Contrast failures fell from 437 to 30, all in one decorative illustration." },
+            { title: "After the first review", body: "Current data first, calmer chart colours and an updated map of India." },
+            { title: "Three views", body: "Home split by role, and a sidebar built around the product’s seven modules." },
+            { title: "End to end", body: "106 screens in one prototype, with no dead ends." },
+            { title: "Clean-up", body: "One page frame, customising in place, 167 screens in 18 flows." },
+          ],
+        },
+
+        {
+          type: "dataTable",
+          heading: "What I said no to",
+          head: ["Option", "What I did instead", "Why"],
+          rows: [
+            ["Start a clean design system of my own", "Extended the company’s official file and deleted nothing", "Faster for me, but a second source of truth would repeat the problem."],
+            ["A donut chart for product mix", "One labelled bar", "Lengths are easier to compare than angles."],
+            ["Let voice approve loans", "Voice opens the approval, a person confirms", "A misheard approval is somebody’s loan."],
+            ["Customise in a side panel", "Controls on the cards", "You shouldn’t have to watch two places at once."],
+            ["Ship the new red as final", "Used it in my screens, marked as awaiting approval", "A brand colour isn’t one designer’s call."],
+          ],
+        },
+
+        /* ================= 12 REFLECTION ================= */
+        {
+          type: "chapter",
+          num: "12",
+          label: "Reflection",
+          navLabel: "Reflection",
+          navTime: "12",
+          heading: "What holds up, and what still needs testing.",
+          lede: "I can show the prototype is consistent, readable and free of dead ends. I can’t yet show that it makes an officer’s morning easier, because no officer has tried it.",
+        },
+        {
+          type: "ledger",
+          columns: [
+            { label: "Checked", items: ["Contrast, target size and use of colour, against WCAG 2.2 AA", "No dead ends or unreachable screens", "System use, counted by the plugin"] },
+            { label: "My judgement", items: ["Three views, split by role", "“Credit rules” as a name", "Where voice has to stop"] },
+            { label: "Next to test", muted: true, items: ["Can an officer find their first task without help?", "Which numbers does a credit head check first?", "Does the page make sense with a screen reader?"] },
+          ],
+        },
+        {
+          type: "dataTable",
+          heading: "How I’d judge it, once it ships",
+          intro: "Nothing here has been measured. These are the signals I’d ask for before calling it a success.",
+          head: ["Question", "What I’d watch", "What would change my mind"],
+          rows: [
+            ["Does each view match the job?", "How long it takes an officer to open their first file after logging in", "People leave their view straight away for another one"],
+            ["Do files stop getting stuck?", "How long an application waits on one person", "Waiting stays the same, which means the delay isn’t about finding the work"],
+            ["Is the system really in use?", "New screens passing the plugin without fixes", "The team keeps building from the old set"],
+          ],
+        },
+        {
+          type: "evolution",
+          heading: "What I’d do next, in this order",
+          stages: [
+            { title: "Watch one officer work", body: "Thirty minutes would test the three-view split, which everything else rests on." },
+            { title: "Get a decision on the red", body: "Every main button depends on it. Until it’s settled, two reds are in use." },
+            { title: "Retire the old components", body: "While both sets exist, someone will pick the wrong one." },
+            { title: "Finish loan applications", body: "The list is designed. The product and credit rule editors are not." },
+          ],
+        },
+        {
+          type: "statement",
+          label: "What I learned",
+          text: "The most useful question was never “what should this screen show?” It was “who has to act next?”",
+          points: [
+            { k: "Fix the base first", t: "The audit delayed the screens. It’s also why the later rounds could move quickly." },
+            { k: "Count before you argue", t: "“0 of 1,685 colours match” is a clearer starting point than “this feels inconsistent”." },
+            { k: "Write down the reason", t: "Changing your mind is easy when you can see why you decided." },
           ],
         },
       ],
@@ -2630,7 +3370,103 @@ const PROJECTS = [
     },
   },
 
-
+  {
+    id: "student-budget",
+    title: "Student Budget",
+    category: "Product Design / UX", // controls which filter pill it appears under
+    badge: "Case Study",
+    comingSoon: true, // disables the link everywhere this card renders (home, work grid, carousel) and shows a "Coming Soon" badge instead — overview text stays visible
+    eyebrow: "Financial Wellness App",
+    description: "Designed an intuitive budget tracking system improving student financial adherence by 65% through behavioral UX patterns.",
+    thumbnail: "images/student-budget/STUDENT-BUDGET-01-THUMBNAIL.jpg",
+    year: "2025",
+    tall: false,
+    // Shown in the homepage featured row only.
+    homeOutcome: { label: "Outcome", stat: "92%", text: "of test users felt more in control of their finances after two weeks of use." },
+    caseStudy: {
+      tag: "Case Study",
+      indexLabel: "[01]",
+      tagline: "An adaptive budgeting app built around irregular student income, not against it.",
+      heroImage: "images/student-budget/STUDENT-BUDGET-02-HERO.jpg",
+      meta: [
+        { label: "Role", val: "Product Designer" },
+        { label: "Tools", val: "Figma, Google Sheets" },
+        { label: "Duration", val: "3 Weeks" },
+        { label: "Platform", val: "iOS & Android" },
+      ],
+      blocks: [
+        {
+          type: "twoColText",
+          index: "01 / Context",
+          navLabel: "Context",
+          navTime: "01",
+          heading: "Overview",
+          body: "Student Budget (in-app name: Panda) started with a simple observation — every budgeting app I tried assumed a steady paycheck. Students don't have that. Income arrives in bursts: a part-time shift, an allowance transfer, financial aid. Spending has to stretch unevenly across the month.\n\nI set out to design a budgeting experience built around that irregularity instead of fighting it.",
+        },
+        {
+          type: "statGrid",
+          heading: "Key Insights",
+          stats: [
+            { value: "75%", label: "of students had no consistent budgeting method" },
+            { value: "25%", label: "said their current app felt built for them" },
+            { value: "66%", label: "wanted shared or group expense splitting" },
+            { value: "3.6/5", label: "average satisfaction with existing tools" },
+          ],
+        },
+        {
+          type: "hmw",
+          heading: "Understanding the Problem",
+          items: [
+            "Adaptive rolling balances — the budget recalculates around irregular income instead of resetting on a fixed date.",
+            "Micro-incentive badges — small, non-naggy rewards for staying within a category.",
+            "Seamless group bill-splitting — splitting a grocery run or rent with roommates in two taps, not a spreadsheet.",
+          ],
+        },
+        {
+          type: "personaGrid",
+          heading: "Meet the Users",
+          people: [
+            { name: "Ananya Rao", role: "Design Student", bio: "Freelances between classes; income lands in unpredictable chunks. Wants to see, at a glance, what's actually safe to spend." },
+            { name: "Priya Nair", role: "Part-time Barista & Student", bio: "Paid weekly, spends daily. Wants the app to keep up with her pace instead of asking her to plan a month ahead." },
+            { name: "Suresh Patel", role: "Postgraduate, Scholarship-funded", bio: "Budgets around a single lump sum each semester and needs to see it stretched across 16 weeks at a glance." },
+          ],
+        },
+        {
+          type: "hmw",
+          heading: "How Might We",
+          items: [
+            "How might we design a budget that adapts to income instead of assuming it?",
+            "How might we make saving feel rewarding without being preachy?",
+            "How might we make splitting shared costs painless enough that people actually do it?",
+          ],
+        },
+        {
+          type: "evolution",
+          heading: "Design Evolution",
+          stages: [
+            { title: "Monochrome Wireframe", body: "Structure first — information hierarchy tested before a single colour was chosen." },
+            { title: "Mid-Fidelity Dark UI", body: "Introduced the dark theme and the rolling-balance visualisation, tested with 6 students." },
+            { title: "High-Fidelity UI", body: "Refined the type scale and contrast, and added the group bill-split flow." },
+            { title: "Editorial Polish", body: "Final pass on spacing, iconography and micro-copy for a calmer, less 'financial app' tone." },
+          ],
+        },
+        {
+          type: "statGrid",
+          heading: "Measurable Improvement in Financial Habits",
+          stats: [
+            { value: "+65%", label: "adherence to weekly budget" },
+            { value: "14d", label: "average time to build a saving habit" },
+            { value: "92%", label: "felt more in control after two weeks" },
+            { value: "2.4x", label: "more likely to split a shared bill in-app" },
+          ],
+        },
+        {
+          type: "quote",
+          text: "The biggest opportunity wasn't adding features — it was removing friction.",
+        },
+      ],
+    },
+  },
   ];
 
   /* ---------------------------------------------------------------------- */

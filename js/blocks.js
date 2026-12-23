@@ -47,6 +47,27 @@ function renderMedia({ src, placeholder, tag, caption, alt, aspect, maxWidth }) 
   return `<div class="cs-media"${aspectStyle}>${img}${placeholderBox}${tagHtml}</div>${captionHtml}`;
 }
 
+/* Editorial blocks: if an image file is missing, its frame shows a quiet
+   "Image pending" box instead of a broken-image icon. */
+const ED_FALLBACK = `onerror="this.parentElement.classList.add('is-missing')"`;
+
+/* Loan status and progress samples for the systemTwins block, built from
+   each product's own colour values so they stay sharp at any size. */
+const TWIN_SAMPLES = {
+  button: {
+    app: `<span class="tw-btn tw-btn-app">Pay Now</span><span class="tw-spec">#EC224E · 4.28:1</span>`,
+    dash: `<span class="tw-btn tw-btn-dash">Approve loan</span><span class="tw-spec">#D91947 · 5.0:1</span>`,
+  },
+  progress: {
+    app: `<ol class="tw-steps"><li class="done"><i>✓</i>Applied</li><li class="now"><i>2</i>Pre-Credit</li><li><i>3</i>Sanctioned</li><li><i>4</i>Active</li></ol>`,
+    dash: `<span class="tw-row"><span class="tw-tag tw-tag-pre">Pre-credit</span><span class="tw-late">3 days · late</span></span><span class="tw-next">2 of 4 steps · next: verify bank statement</span>`,
+  },
+  status: {
+    app: `<span class="tw-tag tw-tag-overdue">Overdue</span><span class="tw-spec">#B00020</span>`,
+    dash: `<span class="tw-tag tw-tag-rejected">Rejected</span><span class="tw-spec">#B00020</span>`,
+  },
+};
+
 const BLOCK_RENDERERS = {
   twoColText(b) {
     const hasBody = b.body && b.body.trim().length;
@@ -450,7 +471,7 @@ const BLOCK_RENDERERS = {
     const style = b.aspect ? ` style="aspect-ratio:${b.aspect}"` : "";
     return `
       <figure class="cs-block cs-flush ed-figure ed-${size}${b.frame ? " ed-framed" : ""}">
-        <div class="ed-figure-media"${style}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async"></div>
+        <div class="ed-figure-media"${style}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}></div>
         ${b.caption ? `<figcaption>${b.label ? `<span class="ed-cap-label">${b.label}</span>` : ""}${b.caption}</figcaption>` : ""}
       </figure>`;
   },
@@ -519,7 +540,7 @@ const BLOCK_RENDERERS = {
     const side = (x, tag) => `
       <figure class="ed-cmp-side">
         <div class="ed-cmp-tag">${tag}</div>
-        <div class="ed-cmp-media"${x.aspect ? ` style="aspect-ratio:${x.aspect}"` : ""}><img src="${x.src}" alt="${x.alt || ""}" loading="lazy" decoding="async"${x.fit ? ` style="object-fit:${x.fit}"` : ""}></div>
+        <div class="ed-cmp-media"${x.aspect ? ` style="aspect-ratio:${x.aspect}"` : ""}><img src="${x.src}" alt="${x.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}${x.fit ? ` style="object-fit:${x.fit}"` : ""}></div>
         <figcaption><strong>${x.label}</strong>${x.caption ? ` — ${x.caption}` : ""}</figcaption>
       </figure>`;
     return `
@@ -540,10 +561,10 @@ const BLOCK_RENDERERS = {
     return `
       <div class="cs-block ed-decision">
         <div class="ed-dec-head"><span class="ed-num">${b.num}</span><h3>${b.title}</h3></div>
-        <div class="ed-dec-shot${notes ? "" : " is-solo"}">
-          <div class="ed-dec-media"${b.aspect || b.maxWidth ? ` style="${b.aspect ? `aspect-ratio:${b.aspect};` : ""}${b.maxWidth ? `max-width:${b.maxWidth}px;` : ""}"` : ""}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async">${pins}</div>
+        ${!b.src ? "" : `<div class="ed-dec-shot${notes ? "" : " is-solo"}">
+          <div class="ed-dec-media"${b.aspect || b.maxWidth ? ` style="${b.aspect ? `aspect-ratio:${b.aspect};` : ""}${b.maxWidth ? `max-width:${b.maxWidth}px;` : ""}"` : ""}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}>${pins}</div>
           ${notes ? `<ol class="ed-pin-list">${notes}</ol>` : ""}
-        </div>
+        </div>`}
         <div class="ed-dec-rows">${rows}</div>
       </div>`;
   },
@@ -552,7 +573,7 @@ const BLOCK_RENDERERS = {
   phoneFlow(b) {
     const screens = b.screens.map((s, i) => `
       <figure class="ed-phone">
-        <div class="ed-phone-media"><img src="${s.src}" alt="${s.alt || ""}" loading="lazy" decoding="async"></div>
+        <div class="ed-phone-media"><img src="${s.src}" alt="${s.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}></div>
         <figcaption><span class="ed-flow-n">${String(i + 1).padStart(2, "0")}</span>${s.caption}</figcaption>
       </figure>`).join("");
     return `
@@ -566,7 +587,7 @@ const BLOCK_RENDERERS = {
   workflow(b) {
     const details = (b.details || []).map((d) => `
       <figure class="ed-wf-detail">
-        <div class="ed-wf-detail-media"${d.aspect ? ` style="aspect-ratio:${d.aspect}"` : ""}><img src="${d.src}" alt="${d.alt || ""}" loading="lazy" decoding="async"${d.position ? ` style="object-position:${d.position}"` : ""}></div>
+        <div class="ed-wf-detail-media"${d.aspect ? ` style="aspect-ratio:${d.aspect}"` : ""}><img src="${d.src}" alt="${d.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}${d.position ? ` style="object-position:${d.position}"` : ""}></div>
         <figcaption>${d.caption}</figcaption>
       </figure>`).join("");
     return `
@@ -577,7 +598,7 @@ const BLOCK_RENDERERS = {
           ${b.body ? `<p>${b.body}</p>` : ""}
           ${b.points ? `<ul class="ed-ticks">${b.points.map((p) => `<li>${p}</li>`).join("")}</ul>` : ""}
         </div>
-        <figure class="ed-wf-main"><div class="ed-wf-main-media"${b.aspect ? ` style="aspect-ratio:${b.aspect}"` : ""}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async"${b.position ? ` style="object-position:${b.position}"` : ""}></div>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>
+        <figure class="ed-wf-main"><div class="ed-wf-main-media"${b.aspect ? ` style="aspect-ratio:${b.aspect}"` : ""}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}${b.position ? ` style="object-position:${b.position}"` : ""}></div>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>
         ${details ? `<div class="ed-wf-details">${details}</div>` : ""}
       </div>`;
   },
@@ -597,4 +618,139 @@ const BLOCK_RENDERERS = {
   todo(b) {
     return `<div class="cs-block cs-flush ed-todo" data-draft-only><span class="ed-kicker">Needs your input</span><p>${b.text}</p></div>`;
   },
+
+  /* ---- added for the two Vitto case studies ---- */
+
+  // The case in four lines, for someone who reads nothing else.
+  brief(b) {
+    return `
+      <div class="cs-block cs-flush ed-brief">
+        <h2 class="ed-sub">${b.heading}</h2>
+        <dl>${b.items.map((i) => `<div><dt>${i.k}</dt><dd>${i.t}</dd></div>`).join("")}</dl>
+      </div>`;
+  },
+
+  // Simple readable table. First cell of each row is its heading.
+  dataTable(b) {
+    return `
+      <div class="cs-block cs-flush ed-table">
+        <h3 class="ed-sub">${b.heading}</h3>
+        ${b.intro ? `<p class="tb-intro">${b.intro}</p>` : ""}
+        <table class="tw-table is-even">
+          <thead><tr>${b.head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+          <tbody>${b.rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) => `<td data-k="${b.head[i + 1]}">${c}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>`;
+  },
+
+  // One phone, many states. Tabs swap the screen, a title and one line.
+  // states: [{ group, label, src, alt, title, text }]
+  stateScrubber(b) {
+    const uid = "ss" + Math.abs([...(b.heading || "")].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
+    const groups = [];
+    b.states.forEach((s, i) => {
+      let g = groups.find((x) => x.name === s.group);
+      if (!g) groups.push((g = { name: s.group, items: [] }));
+      g.items.push(i);
+    });
+    const tab = (i) => `<button type="button" role="tab" class="sw-tab" id="${uid}-t${i}" aria-controls="${uid}-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${b.states[i].label}</button>`;
+    return `
+      <div class="cs-block cs-flush ed-scrubber" data-switcher>
+        <div class="sc-side">
+          ${b.kicker ? `<div class="ed-kicker">${b.kicker}</div>` : ""}
+          <h3 class="ed-sub">${b.heading}</h3>
+          ${b.body ? `<p class="sc-intro">${b.body}</p>` : ""}
+          <div role="tablist" aria-label="${b.heading}" class="sc-tabs">
+            ${groups.map((g) => `<div class="sc-group" role="presentation"><span class="sc-group-k" aria-hidden="true">${g.name}</span><div class="sc-group-tabs" role="presentation">${g.items.map(tab).join("")}</div></div>`).join("")}
+          </div>
+        </div>
+        <div class="sw-panels">
+          ${b.states.map((s, i) => `
+          <div role="tabpanel" class="sw-panel sc-panel${i === 0 ? " is-active" : ""}" id="${uid}-p${i}" aria-labelledby="${uid}-t${i}" tabindex="0">
+            <div class="ed-phone-media" style="aspect-ratio:${b.aspect || "824/1560"}"><img src="${s.src}" alt="${s.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}></div>
+            <div class="sc-cap"><strong>${s.title}</strong><span>${s.text}</span></div>
+          </div>`).join("")}
+        </div>
+      </div>`;
+  },
+
+  // Full-width screen that changes with who is looking at it.
+  // roles: [{ label, question, opens, src, alt }]
+  roleSwitcher(b) {
+    return `
+      <div class="cs-block cs-flush ed-roles" data-switcher>
+        <div role="tablist" aria-label="Choose a role" class="rl-tabs">
+          ${b.roles.map((r, i) => `<button type="button" role="tab" class="sw-tab rl-tab" id="rl-t${i}" aria-controls="rl-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${r.label}</button>`).join("")}
+        </div>
+        <div class="sw-panels">
+          ${b.roles.map((r, i) => `
+          <div role="tabpanel" class="sw-panel${i === 0 ? " is-active" : ""}" id="rl-p${i}" aria-labelledby="rl-t${i}" tabindex="0">
+            <div class="rl-text"><p class="rl-q">“${r.question}”</p><p class="rl-o">${r.opens}</p></div>
+            <div class="ed-figure-media" style="aspect-ratio:${b.aspect || "1440/900"}"><img src="${r.src}" alt="${r.alt || ""}" loading="lazy" decoding="async" ${ED_FALLBACK}></div>
+          </div>`).join("")}
+        </div>
+      </div>`;
+  },
+
+  // The same component in two products, side by side, with the reason they
+  // differ. kind: "button" | "progress" | "status" (see TWIN_SAMPLES).
+  systemTwins(b) {
+    const items = b.items.map((t) => {
+      const s = TWIN_SAMPLES[t.kind] || { app: "", dash: "" };
+      return `
+      <div class="tw-item">
+        <h3 class="tw-label">${t.label}</h3>
+        <div class="tw-pair">
+          <div class="tw-side"><span class="tw-k">Borrower app</span><div class="tw-stage">${s.app}</div></div>
+          <div class="tw-side"><span class="tw-k">Dashboard</span><div class="tw-stage">${s.dash}</div></div>
+        </div>
+        <p class="tw-why">${t.why}</p>
+      </div>`;
+    }).join("");
+    const t = b.table;
+    const table = t ? `
+        <h3 class="ed-sub tw-table-h">${t.heading}</h3>
+        <table class="tw-table">
+          <thead><tr>${t.head.map((h) => (h ? `<th scope="col">${h}</th>` : `<td></td>`)).join("")}</tr></thead>
+          <tbody>${t.rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) => `<td data-k="${t.head[i + 1]}">${c}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>` : "";
+    return `
+      <div class="cs-block cs-flush ed-twins">
+        ${items}
+        ${table}
+        ${b.close ? `<p class="ed-verdict">${b.close}</p>` : ""}
+      </div>`;
+  },
 };
+
+/* Tabs behaviour shared by stateScrubber and roleSwitcher: click, tap,
+   arrow keys, Home and End. All panels are in the page from the start. */
+function initSwitchers(root = document) {
+  root.querySelectorAll("[data-switcher]").forEach((el) => {
+    const tabs = [...el.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => el.querySelector("#" + t.getAttribute("aria-controls")));
+    // Load the other screens once the first one is near, so switching is instant.
+    const warm = () => panels.forEach((p) => p.querySelectorAll("img").forEach((im) => (im.loading = "eager")));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: "400px" });
+      io.observe(el);
+    } else warm();
+    const show = (i, focus) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", j === i);
+        t.tabIndex = j === i ? 0 : -1;
+        panels[j].classList.toggle("is-active", j === i);
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(i));
+      t.addEventListener("keydown", (e) => {
+        const go = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (go === undefined) return;
+        e.preventDefault();
+        show((go + tabs.length) % tabs.length, true);
+      });
+    });
+  });
+}
