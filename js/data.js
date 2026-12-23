@@ -721,7 +721,7 @@ const PROJECTS = [
         { label: "Role", val: "Product designer, end to end" },
         { label: "Project type", val: "Product and design system" },
         { label: "Platform", val: "Android app" },
-        { label: "Year", val: "2026" },
+        { label: "Duration", val: "About 2 months, 2026" },
         { label: "Scope", val: "Onboarding, application, offer, signing, repayment" },
         { label: "Responsibilities", val: "Journey, architecture, UI, components, prototype" },
       ],
@@ -735,7 +735,6 @@ const PROJECTS = [
         alt: "The same loan stage in both products: a pre-credit card on the borrower’s phone, and a pre-credit row in the officer’s list",
       },
       blocks: [
-        { type: "todo", text: "Project duration is not on the page yet. Add it to the meta list in js/data.js, for example { label: “Duration”, val: “…” }." },
 
         /* ================= 01 CONTEXT ================= */
         {
@@ -1319,7 +1318,7 @@ const PROJECTS = [
         { label: "Role", val: "Product design · Design system · Accessibility" },
         { label: "Platform", val: "Desktop web" },
         { label: "Scope", val: "Insights · Customising · AI assistant · Applications" },
-        { label: "Timeline", val: "Nov 2026 to 1 Dec 2026" },
+        { label: "Duration", val: "About 2 months, 2026" },
         { label: "Tools", val: "Figma" },
         { label: "Status", val: "Prototype of 167 screens, no usage results" },
       ],
