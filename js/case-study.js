@@ -89,7 +89,7 @@ function renderEditorialHero(project, cs) {
       <div class="wrap edh-stage-in">
         <div class="edh-stage-text">
           <div class="edh-eyebrow"><span>${cs.indexLabel || ""}</span><span>${cs.tag || ""}</span></div>
-          <h1 class="edh-title${/\S{8,}/.test(project.title) ? " is-long" : ""}">${project.title}</h1>
+          <h1 class="edh-title${/\S{8,}/.test(h.title || project.title) ? " is-long" : ""}">${h.title || project.title}</h1>
           <p class="edh-headline">${h.headline || cs.tagline || ""}</p>
         </div>
         <img class="edh-stage-img" src="${h.stage.image}" width="${h.stage.w}" height="${h.stage.h}" alt="${h.alt || ""}" fetchpriority="high" decoding="async">
@@ -160,6 +160,9 @@ function renderCaseStudy() {
   const heroPlain = document.getElementById("hero-plain");
   const heroIllustratedMount = document.getElementById("hero-illustrated-mount");
   const heroSection = document.getElementById("cs-hero-section");
+
+  // A project can carry its own page theme (caseStudy.theme), see css/vitto-app.css.
+  if (cs.theme) document.body.classList.add(`cs-${cs.theme}`);
 
   // Author-only notes (todo blocks) appear only with ?draft in the URL.
   if (params.has("draft")) document.body.classList.add("show-draft");
