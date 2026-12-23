@@ -365,9 +365,9 @@ const BLOCK_RENDERERS = {
     const hasSrc = !!b.src;
     const frameStyle = `aspect-ratio:${aspect}${b.maxWidth ? `;width:min(${b.maxWidth}px, 92%)` : ""}`;
     return `
-      <div class="cs-block cs-video-placeholder">
+      <div class="cs-block cs-video-placeholder${b.flush ? " cs-flush" : ""}${b.wide ? " is-wide" : ""}">
         <div class="cs-video-frame" style="${frameStyle}">
-          ${hasSrc ? `<video src="${b.src}" controls playsinline preload="metadata" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></video>` : ""}
+          ${hasSrc ? `<video src="${b.src}" controls playsinline preload="metadata"${b.poster ? ` poster="${b.poster}"` : ""}${b.loop ? " muted loop" : ""}${b.title ? ` aria-label="${b.title}"` : ""} onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></video>` : ""}
           <div class="cs-video-fallback"${hasSrc ? ' style="display:none"' : ""}>
             <span class="cs-video-play">▶</span>
           </div>
@@ -404,5 +404,197 @@ const BLOCK_RENDERERS = {
           </div>
         </div>
       </div>`;
+  },
+  /* ======================================================================
+     EDITORIAL CASE-STUDY BLOCKS (added Dec 2026 for the PANDA rewrite).
+     Opt-in: other case studies don't use these, so nothing else changes.
+     ====================================================================== */
+
+  // Chapter opener — number, label, big heading, short lede. Starts each
+  // stage of the story (Problem, Discovery, ...). Adds a ToC entry via
+  // navLabel like any other block.
+  chapter(b) {
+    return `
+      <div class="cs-block ed-chapter">
+        <div class="ed-chapter-meta"><span class="ed-num">${b.num || ""}</span><span class="ed-label">${b.label || ""}</span></div>
+        <h2 class="ed-chapter-title">${b.heading}</h2>
+        ${b.lede ? `<p class="ed-lede">${b.lede}</p>` : ""}
+      </div>`;
+  },
+
+  // One dominant statement, optionally with 2–3 supporting points.
+  statement(b) {
+    const pts = (b.points || []).map((p) => `<div class="ed-point"><div class="ed-point-k">${p.k}</div><div class="ed-point-t">${p.t}</div></div>`).join("");
+    return `
+      <div class="cs-block cs-flush ed-statement">
+        ${b.label ? `<div class="ed-kicker">${b.label}</div>` : ""}
+        <p class="ed-statement-text">${b.text}</p>
+        ${pts ? `<div class="ed-points">${pts}</div>` : ""}
+      </div>`;
+  },
+
+  // Two or more side-by-side lenses on the problem (e.g. student vs vendor).
+  lenses(b) {
+    const cols = b.items.map((c) => `
+      <div class="ed-lens">
+        <div class="ed-kicker">${c.label}</div>
+        <h3>${c.title}</h3>
+        <ul>${c.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      </div>`).join("");
+    return `<div class="cs-block cs-flush ed-lenses" style="--cols:${b.items.length}">${cols}</div>`;
+  },
+
+  // Large editorial figure. size: "wide" (container) | "full" (bleed) | "narrow".
+  figure(b) {
+    const size = b.size || "wide";
+    const style = b.aspect ? ` style="aspect-ratio:${b.aspect}"` : "";
+    return `
+      <figure class="cs-block cs-flush ed-figure ed-${size}${b.frame ? " ed-framed" : ""}">
+        <div class="ed-figure-media"${style}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async"></div>
+        ${b.caption ? `<figcaption>${b.label ? `<span class="ed-cap-label">${b.label}</span>` : ""}${b.caption}</figcaption>` : ""}
+      </figure>`;
+  },
+
+  // Observation → Insight → Opportunity → Design response, one row per finding.
+  insights(b) {
+    const head = ["Observation", "What it revealed", "Opportunity", "Design response"];
+    const rows = b.items.map((r, i) => `
+      <div class="ed-ins-row">
+        <div class="ed-ins-n">${String(i + 1).padStart(2, "0")}</div>
+        ${[r.observation, r.insight, r.opportunity, r.response].map((c, j) => `<div class="ed-ins-cell${j === 3 ? " is-response" : ""}"><span class="ed-ins-mobile-k">${head[j]}</span>${c}</div>`).join("")}
+      </div>`).join("");
+    return `
+      <div class="cs-block cs-flush ed-insights">
+        <div class="ed-ins-head"><div></div>${head.map((h) => `<div>${h}</div>`).join("")}</div>
+        ${rows}
+        ${b.note ? `<p class="ed-note">${b.note}</p>` : ""}
+      </div>`;
+  },
+
+  // Vertical cascade: needs → opportunities → priorities → direction.
+  cascade(b) {
+    const levels = b.levels.map((l, i) => `
+      <div class="ed-cas-level">
+        <div class="ed-kicker">${l.label}</div>
+        <div class="ed-cas-items">${l.items.map((it) => `<span class="ed-cas-item${l.strong ? " is-strong" : ""}">${it}</span>`).join("")}</div>
+      </div>${i < b.levels.length - 1 ? '<div class="ed-cas-arrow" aria-hidden="true">↓</div>' : ""}`).join("");
+    return `<div class="cs-block cs-flush ed-cascade">${levels}</div>`;
+  },
+
+  // Horizontal journey of numbered steps (wraps on small screens).
+  flow(b) {
+    const steps = b.steps.map((s, i) => `
+      <li class="ed-flow-step${s.key ? " is-key" : ""}">
+        <span class="ed-flow-n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="ed-flow-t">${s.title}</span>
+        ${s.body ? `<span class="ed-flow-b">${s.body}</span>` : ""}
+      </li>`).join("");
+    return `
+      <div class="cs-block cs-flush ed-flow">
+        ${b.heading ? `<h3 class="ed-sub">${b.heading}</h3>` : ""}
+        <ol class="ed-flow-list">${steps}</ol>
+        ${b.note ? `<p class="ed-note">${b.note}</p>` : ""}
+      </div>`;
+  },
+
+  // Who does what, on which surface, around one shared order record.
+  platforms(b) {
+    const cols = b.columns.map((c) => `
+      <div class="ed-plat">
+        <div class="ed-kicker">${c.surface}</div>
+        <h3>${c.title}</h3>
+        <p>${c.why}</p>
+        <ul>${c.tasks.map((t) => `<li>${t}</li>`).join("")}</ul>
+      </div>`).join("");
+    return `
+      <div class="cs-block cs-flush ed-platforms">
+        ${b.heading ? `<h3 class="ed-sub">${b.heading}</h3>` : ""}
+        <div class="ed-plat-grid">${cols}</div>
+        ${b.shared ? `<div class="ed-plat-shared"><span class="ed-kicker">Shared by both</span>${b.shared}</div>` : ""}
+      </div>`;
+  },
+
+  // Before / after (or A / B) comparison with a one-line verdict.
+  compare(b) {
+    const side = (x, tag) => `
+      <figure class="ed-cmp-side">
+        <div class="ed-cmp-tag">${tag}</div>
+        <div class="ed-cmp-media"${x.aspect ? ` style="aspect-ratio:${x.aspect}"` : ""}><img src="${x.src}" alt="${x.alt || ""}" loading="lazy" decoding="async"${x.fit ? ` style="object-fit:${x.fit}"` : ""}></div>
+        <figcaption><strong>${x.label}</strong>${x.caption ? ` — ${x.caption}` : ""}</figcaption>
+      </figure>`;
+    return `
+      <div class="cs-block cs-flush ed-compare">
+        ${b.heading ? `<h3 class="ed-sub">${b.heading}</h3>` : ""}
+        <div class="ed-cmp-grid"${b.cols ? ` style="grid-template-columns:${b.cols}"` : ""}>${side(b.before, b.beforeTag || "Before")}${side(b.after, b.afterTag || "After")}</div>
+        ${b.verdict ? `<p class="ed-verdict">${b.verdict}</p>` : ""}
+      </div>`;
+  },
+
+  // Design-decision story: annotated screen with numbered pins plus
+  // Problem / Decision / Rationale / Trade-off / Result.
+  decision(b) {
+    const pins = (b.pins || []).map((p, i) => `<span class="ed-pin" style="left:${p.x}%;top:${p.y}%">${i + 1}</span>`).join("");
+    const notes = (b.pins || []).map((p, i) => `<li><span class="ed-pin-n">${i + 1}</span>${p.label}</li>`).join("");
+    const rows = [["Problem", b.problem], ["Decision", b.decision], ["Rationale", b.rationale], ["Trade-off", b.tradeoff], ["Result", b.result]]
+      .filter((r) => r[1]).map((r) => `<div class="ed-dec-row"><div class="ed-dec-k">${r[0]}</div><div class="ed-dec-v">${r[1]}</div></div>`).join("");
+    return `
+      <div class="cs-block ed-decision">
+        <div class="ed-dec-head"><span class="ed-num">${b.num}</span><h3>${b.title}</h3></div>
+        <div class="ed-dec-shot${notes ? "" : " is-solo"}">
+          <div class="ed-dec-media"${b.aspect || b.maxWidth ? ` style="${b.aspect ? `aspect-ratio:${b.aspect};` : ""}${b.maxWidth ? `max-width:${b.maxWidth}px;` : ""}"` : ""}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async">${pins}</div>
+          ${notes ? `<ol class="ed-pin-list">${notes}</ol>` : ""}
+        </div>
+        <div class="ed-dec-rows">${rows}</div>
+      </div>`;
+  },
+
+  // A task-based sequence of phone screens (2–4), larger than a gallery grid.
+  phoneFlow(b) {
+    const screens = b.screens.map((s, i) => `
+      <figure class="ed-phone">
+        <div class="ed-phone-media"><img src="${s.src}" alt="${s.alt || ""}" loading="lazy" decoding="async"></div>
+        <figcaption><span class="ed-flow-n">${String(i + 1).padStart(2, "0")}</span>${s.caption}</figcaption>
+      </figure>`).join("");
+    return `
+      <div class="cs-block cs-flush ed-phoneflow">
+        <div class="ed-pf-head"><div class="ed-kicker">${b.label || "Workflow"}</div><h3 class="ed-sub">${b.heading}</h3>${b.body ? `<p>${b.body}</p>` : ""}</div>
+        <div class="ed-pf-row" style="--n:${b.screens.length}">${screens}</div>
+      </div>`;
+  },
+
+  // Desktop workflow: one main screen + 1–2 detail crops + short explanation.
+  workflow(b) {
+    const details = (b.details || []).map((d) => `
+      <figure class="ed-wf-detail">
+        <div class="ed-wf-detail-media"${d.aspect ? ` style="aspect-ratio:${d.aspect}"` : ""}><img src="${d.src}" alt="${d.alt || ""}" loading="lazy" decoding="async"${d.position ? ` style="object-position:${d.position}"` : ""}></div>
+        <figcaption>${d.caption}</figcaption>
+      </figure>`).join("");
+    return `
+      <div class="cs-block ed-workflow">
+        <div class="ed-wf-text">
+          <div class="ed-kicker">${b.label}</div>
+          <h3 class="ed-sub">${b.heading}</h3>
+          ${b.body ? `<p>${b.body}</p>` : ""}
+          ${b.points ? `<ul class="ed-ticks">${b.points.map((p) => `<li>${p}</li>`).join("")}</ul>` : ""}
+        </div>
+        <figure class="ed-wf-main"><div class="ed-wf-main-media"${b.aspect ? ` style="aspect-ratio:${b.aspect}"` : ""}><img src="${b.src}" alt="${b.alt || ""}" loading="lazy" decoding="async"${b.position ? ` style="object-position:${b.position}"` : ""}></div>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>
+        ${details ? `<div class="ed-wf-details">${details}</div>` : ""}
+      </div>`;
+  },
+
+  // Plain-text columns for outcomes: what was designed / delivered / still open.
+  ledger(b) {
+    const cols = b.columns.map((c) => `
+      <div class="ed-led-col${c.muted ? " is-muted" : ""}">
+        <div class="ed-kicker">${c.label}</div>
+        <ul>${c.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+      </div>`).join("");
+    return `<div class="cs-block cs-flush ed-ledger" style="--cols:${b.columns.length}">${b.heading ? `<h3 class="ed-sub">${b.heading}</h3>` : ""}<div class="ed-led-grid">${cols}</div></div>`;
+  },
+
+  // Author-only reminder for missing facts. Hidden on the live page;
+  // visible only when the URL has ?draft (e.g. case-study.html?id=x&draft).
+  todo(b) {
+    return `<div class="cs-block cs-flush ed-todo" data-draft-only><span class="ed-kicker">Needs your input</span><p>${b.text}</p></div>`;
   },
 };

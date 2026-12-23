@@ -132,7 +132,7 @@ function renderFooter() {
         <a href="mailto:${SITE.email}">${SITE.email} ↗</a>
       </div>
       <div class="footer-bottom">
-        <span class="muted-label">© 2025 ${SITE.copyrightName}</span>
+        <span class="muted-label">© ${new Date().getFullYear()} ${SITE.copyrightName}</span>
         <span class="muted-label">${mdAccent(SITE.footerTagline)}</span>
         <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
           <span class="dot"></span>Back to Top

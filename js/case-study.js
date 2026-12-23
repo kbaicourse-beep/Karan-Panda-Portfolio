@@ -70,6 +70,34 @@ function renderIllustratedHero(project, cs) {
   `;
 }
 
+/**
+ * Opt-in "editorial" hero (caseStudy.heroLayout === "editorial").
+ * Dark, type-led opening: project name, one-line headline, short summary,
+ * project facts, then the strongest real product screen full-width.
+ * Every other case study keeps the default hero.
+ */
+function renderEditorialHero(project, cs) {
+  const h = cs.editorialHero || {};
+  const meta = (cs.meta || [])
+    .map((m) => `<div class="edh-meta-item"><span class="m-label">${m.label}</span><span class="m-val">${m.val}</span></div>`)
+    .join("");
+  return `
+    <div class="edh wrap">
+      <div class="edh-eyebrow"><span style="color:var(--accent)">${cs.indexLabel || ""}</span><span>${cs.tag || ""}</span></div>
+      <h1 class="edh-title">${project.title}</h1>
+      <p class="edh-headline">${h.headline || cs.tagline || ""}</p>
+      <div class="edh-cols">
+        <p class="edh-summary">${h.summary || ""}</p>
+        <div class="edh-meta">${meta}</div>
+      </div>
+    </div>
+    ${h.image ? `
+    <figure class="edh-figure wrap">
+      <div class="edh-figure-media"${h.aspect ? ` style="aspect-ratio:${h.aspect}"` : ""}><img src="${h.image}" alt="${h.alt || ""}" fetchpriority="high" decoding="async"></div>
+      ${h.caption ? `<figcaption>${h.caption}</figcaption>` : ""}
+    </figure>` : ""}`;
+}
+
 function renderCaseStudy() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
@@ -91,7 +119,16 @@ function renderCaseStudy() {
   const heroIllustratedMount = document.getElementById("hero-illustrated-mount");
   const heroSection = document.getElementById("cs-hero-section");
 
-  if (cs.heroLayout === "illustrated" && heroIllustratedMount) {
+  // Author-only notes (todo blocks) appear only with ?draft in the URL.
+  if (params.has("draft")) document.body.classList.add("show-draft");
+
+  if (cs.heroLayout === "editorial" && heroIllustratedMount) {
+    if (heroPlain) heroPlain.style.display = "none";
+    heroIllustratedMount.style.display = "";
+    heroIllustratedMount.innerHTML = renderEditorialHero(project, cs);
+    if (heroSection) heroSection.classList.add("hero-editorial");
+    document.body.classList.add("cs-editorial");
+  } else if (cs.heroLayout === "illustrated" && heroIllustratedMount) {
     if (heroPlain) heroPlain.style.display = "none";
     heroIllustratedMount.style.display = "";
     heroIllustratedMount.innerHTML = renderIllustratedHero(project, cs);
