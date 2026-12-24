@@ -782,9 +782,9 @@ const PROJECTS = [
             { label: "Before applying", ask: "How much can I get?", note: "Amounts, rates, a reason to start." },
             { label: "After applying, until the last EMI", ask: "What’s happening with my loan?", note: "Where is it? Is anyone waiting on me? What do I owe?", on: true },
           ],
-          verdict: "The earlier home answered only the first question. After a rejection it said “wait 60 days”, with a red Apply Now button underneath.",
+          verdict: "My first home screen answered only the first question. After a rejection it said “wait 60 days”, with a red Apply Now button underneath.",
           screens: [
-            { src: "VITTO-03-HOME-BEFORE-REJECTED.jpg", w: 824, h: 2390, alt: "Earlier home screen after a rejection. It says the borrower can reapply after 60 days, with a red Apply Now button directly below", caption: "<span><b>Earlier version.</b> Wait 60 days, but apply now.</span>" },
+            { src: "VITTO-03-HOME-BEFORE-REJECTED.jpg", w: 824, h: 2390, alt: "My first home screen after a rejection. It says the borrower can reapply after 60 days, with a red Apply Now button directly below", caption: "<span><b>My first version.</b> Wait 60 days, but apply now.</span>" },
             { src: "VITTO-12-HOME-REJECTED.jpg", w: 824, h: 2300, alt: "Final home screen after a rejection, with one card giving the reason, the waiting time and a button to reach support", caption: "<span><b>Final version.</b> What happened, when to return, who to ask.</span>" },
           ],
         },
@@ -807,7 +807,7 @@ const PROJECTS = [
           navLabel: "Structure",
           navTime: "03",
           heading: "From a menu of features to one loan.",
-          lede: "The early home was a list of things Vitto offered. I reorganised it around the thing the borrower came to check. Nothing was given a place because it existed. It had to answer a question about the loan.",
+          lede: "My first home screen was a list of things Vitto offered. I reorganised it around the thing the borrower came to check. Nothing was given a place because it existed. It had to answer a question about the loan.",
         },
         {
           type: "vStructure",
